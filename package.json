@@ -1,0 +1,30 @@
+{
+  "name": "south-boys-visualizers",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Plataforma modular de visualizers cinematográficos 2.5D para South Boys (Arequipa, Perú).",
+  "scripts": {
+    "studio:flaka": "remotion studio projects/flaka/src/index.ts",
+    "compositions:flaka": "remotion compositions projects/flaka/src/index.ts",
+    "still:flaka:cover": "remotion still projects/flaka/src/index.ts FlakaCoverStill projects/flaka/renders/cover-check.png --frame=0",
+    "render:flaka:vertical": "remotion render projects/flaka/src/index.ts FlakaVertical projects/flaka/renders/flaka-vertical.mp4 --codec=h264 --crf=18 --audio-bitrate=320k",
+    "render:flaka:horizontal": "remotion render projects/flaka/src/index.ts FlakaHorizontal projects/flaka/renders/flaka-horizontal.mp4 --codec=h264 --crf=18 --audio-bitrate=320k",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@fontsource/bebas-neue": "^5.2.6",
+    "@fontsource/fraunces": "^5.2.8",
+    "@fontsource/plus-jakarta-sans": "^5.2.8",
+    "@remotion/cli": "^4.0.295",
+    "@remotion/media-utils": "^4.0.295",
+    "@remotion/renderer": "^4.0.295",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "remotion": "^4.0.295"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "typescript": "^5.8.3"
+  }
+}

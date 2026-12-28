@@ -1,0 +1,9 @@
+node_modules/
+.cache/
+out/
+*.mp4
+*.mov
+projects/flaka/renders/*.mp4
+projects/flaka/renders/*.mov
+.DS_Store
+Thumbs.db
