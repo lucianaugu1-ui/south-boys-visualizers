@@ -53,37 +53,29 @@ export const KineticWord: React.FC<KineticWordProps> = ({
   const scaleMod =
     (isHorizontal && cue.scaleHorizontal ? cue.scaleHorizontal : cue.scale) ?? 1;
 
-  // ── Tamaño de fuente ───────────────────────────────────────────────────────
+  // ── Tamaño de fuente (Shrikhand en principales, DeLatto en pequeñas) ─────
   const charCount = cue.text.length;
   const autoHeroPx =
-    charCount <= 4  ? 112 :
-    charCount <= 6  ? 84  :
-    charCount <= 8  ? 70  :
-    charCount <= 12 ? 60  : 50;
+    charCount <= 4  ? 96 :
+    charCount <= 6  ? 76 :
+    charCount <= 8  ? 62 :
+    charCount <= 11 ? 50 : 42;
   const basePx = cue.emphasis
-    ? (isHorizontal ? autoHeroPx * 1.04 : autoHeroPx)
+    ? (isHorizontal ? autoHeroPx * 1.02 : autoHeroPx)
     : (isHorizontal ? 38 : 42);
   const fontSize = basePx * scaleMod * layout.typographyScale;
 
   const beatPhase = getBeatPhase(sec, bpm);
-  const isDarkSky  = palette.starsOpacity > 0.3;
-  const isWarm     = palette.sunVisibility > 0.5;
 
-  // ── Colores ───────────────────────────────────────────────────────────────
-  // CADERAS: dorado pulsante al BPM
-  const isCADERAS = cue.text === 'CADERAS' && cue.effect === 'wave';
-  const caderasPulse = isCADERAS
-    ? 0.75 + 0.25 * Math.sin(beatPhase * Math.PI * 2)
-    : 1;
-  const baseColor = cue.emphasis
-    ? (isDarkSky ? palette.textAccent : isWarm ? '#FFE082' : palette.textPrimary)
+  // ── Colores (crema con sombra sólida marrón, sin brillo) ─────────────────
+  const textColor = cue.emphasis
+    ? '#FFF2BA'
     : hexWithAlpha(palette.textPrimary, 0.92);
-  const textColor = isCADERAS
-    ? `rgba(255, ${Math.round(180 + caderasPulse * 60)}, 60, 1)`
-    : baseColor;
 
-  // Sombra dura tipo póster impreso (sin brillos ni sombras difusas)
-  const textShadow = `3px 4px 0px ${palette.silhouette}`;
+  // Sombra sólida marrón tipo póster impreso (sin brillos ni sombras difusas)
+  const textShadow = cue.emphasis
+    ? '4px 5px 0px #2C140F'
+    : `3px 4px 0px ${palette.silhouette}`;
 
   // ── Transformaciones cinematográficas ─────────────────────────────────────
 
@@ -235,10 +227,11 @@ export const KineticWord: React.FC<KineticWordProps> = ({
         left: `${pos.x * 100}%`,
         top:  `${pos.y * 100}%`,
         transform: `translate(-50%, -50%) translate(${translateX.toFixed(1)}px, ${translateY.toFixed(1)}px) scale(${totalScale.toFixed(4)})`,
-        fontFamily: FONT_FAMILIES.hero,
+        fontFamily: cue.emphasis ? FONT_FAMILIES.shrikhand : FONT_FAMILIES.hero,
         fontSize,
         fontWeight: 400,
-        letterSpacing: cue.letterSpacing ?? (cue.emphasis ? '0.03em' : '0.015em'),
+        letterSpacing: cue.letterSpacing ?? (cue.emphasis ? '0.025em' : '0.015em'),
+        wordSpacing: cue.emphasis ? '0.18em' : undefined,
         lineHeight: 1.02,
         padding: pillPad,
         borderRadius: pillRadius,
@@ -257,7 +250,7 @@ export const KineticWord: React.FC<KineticWordProps> = ({
           : undefined,
       }}
     >
-      {cue.effect === 'wave' ? renderWaveLetters() : renderTextWithVisibleAccents()}
+      {cue.effect === 'wave' ? renderWaveLetters() : cue.text}
     </div>
   );
 };

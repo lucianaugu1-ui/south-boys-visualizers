@@ -53,14 +53,14 @@ export const BrandOutro: React.FC<BrandOutroProps> = ({
         >
           <span
             style={{
-              fontFamily: FONT_FAMILIES.hero,
-              fontSize: isHorizontal ? 112 : 108,
+              fontFamily: FONT_FAMILIES.shrikhand,
+              fontSize: isHorizontal ? 96 : 92,
               fontWeight: 400,
               letterSpacing: '0.02em',
               lineHeight: 0.95,
-              color: palette.textPrimary,
+              color: '#FFF2BA',
               padding: '0 24px',
-              textShadow: `0 12px 38px ${hexWithAlpha(palette.silhouette, 0.65)}, 0 0 42px ${hexWithAlpha(palette.skyGlow, 0.28)}`,
+              textShadow: '4px 5px 0px #2C140F',
             }}
           >
             {title}
@@ -114,14 +114,14 @@ export const BrandOutro: React.FC<BrandOutroProps> = ({
       >
         <span
           style={{
-            fontFamily: FONT_FAMILIES.hero,
-            fontSize: isHorizontal ? 112 : 108,
+            fontFamily: FONT_FAMILIES.shrikhand,
+            fontSize: isHorizontal ? 96 : 92,
             fontWeight: 400,
             letterSpacing: '0.02em',
             lineHeight: 0.95,
-            color: palette.textPrimary,
+            color: '#FFF2BA',
             padding: '0 24px',
-            textShadow: `0 0 42px ${hexWithAlpha(palette.textAccent, 0.35)}, 0 10px 34px rgba(0,0,0,0.65)`,
+            textShadow: '4px 5px 0px #2C140F',
           }}
         >
           {title}

@@ -15,6 +15,7 @@
     "@fontsource/bebas-neue": "^5.2.6",
     "@fontsource/fraunces": "^5.2.8",
     "@fontsource/plus-jakarta-sans": "^5.2.8",
+    "@fontsource/shrikhand": "^6.0.0",
     "@remotion/cli": "^4.0.295",
     "@remotion/media-utils": "^4.0.295",
     "@remotion/renderer": "^4.0.295",

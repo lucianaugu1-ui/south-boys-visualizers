@@ -190,6 +190,7 @@ export const LAYOUT_HORIZONTAL: LayoutPreset = {
 
 export const FONT_FAMILIES = {
   hero: '"DeLatto", "Fraunces", Georgia, serif',
+  shrikhand: '"Shrikhand", Georgia, serif',
   display: '"Bebas Neue", "Arial Narrow", sans-serif',
   editorial: '"Fraunces", Georgia, serif',
   sans: '"Plus Jakarta Sans", system-ui, sans-serif',

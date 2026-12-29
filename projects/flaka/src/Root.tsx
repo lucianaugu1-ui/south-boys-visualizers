@@ -1,4 +1,5 @@
 import '@fontsource/bebas-neue/400.css';
+import '@fontsource/shrikhand/400.css';
 import '@fontsource/fraunces/500-italic.css';
 import '@fontsource/fraunces/700-italic.css';
 import '@fontsource/plus-jakarta-sans/500.css';
