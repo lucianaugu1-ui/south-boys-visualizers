@@ -1,3 +1,4 @@
+import '@fontsource/anton/400.css';
 import '@fontsource/bebas-neue/400.css';
 import '@fontsource/shrikhand/400.css';
 import '@fontsource/fraunces/500-italic.css';

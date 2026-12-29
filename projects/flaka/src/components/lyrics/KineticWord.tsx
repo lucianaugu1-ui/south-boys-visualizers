@@ -53,28 +53,28 @@ export const KineticWord: React.FC<KineticWordProps> = ({
   const scaleMod =
     (isHorizontal && cue.scaleHorizontal ? cue.scaleHorizontal : cue.scale) ?? 1;
 
-  // ── Tamaño de fuente (Shrikhand en principales, DeLatto en pequeñas) ─────
+  // ── Tamaño de fuente (Anton grande en principales, DeLatto en pequeñas) ──
   const charCount = cue.text.length;
   const autoHeroPx =
-    charCount <= 4  ? 96 :
-    charCount <= 6  ? 76 :
-    charCount <= 8  ? 62 :
-    charCount <= 11 ? 50 : 42;
+    charCount <= 4  ? 260 :
+    charCount <= 6  ? 230 :
+    charCount <= 8  ? 175 :
+    charCount <= 9  ? 155 : 142;
   const basePx = cue.emphasis
-    ? (isHorizontal ? autoHeroPx * 1.02 : autoHeroPx)
+    ? (isHorizontal ? autoHeroPx * 0.92 : autoHeroPx)
     : (isHorizontal ? 38 : 42);
   const fontSize = basePx * scaleMod * layout.typographyScale;
 
   const beatPhase = getBeatPhase(sec, bpm);
 
-  // ── Colores (crema con sombra sólida marrón, sin brillo) ─────────────────
+  // ── Colores (crema con sombra sólida marrón desplazada, sin brillo) ─────
   const textColor = cue.emphasis
     ? '#FFF2BA'
     : hexWithAlpha(palette.textPrimary, 0.92);
 
-  // Sombra sólida marrón tipo póster impreso (sin brillos ni sombras difusas)
+  // Sombra sólida marrón desplazada (sin brillo ni contorno difuso)
   const textShadow = cue.emphasis
-    ? '4px 5px 0px #2C140F'
+    ? '6px 8px 0px #2C140F'
     : `3px 4px 0px ${palette.silhouette}`;
 
   // ── Transformaciones cinematográficas ─────────────────────────────────────
@@ -220,6 +220,22 @@ export const KineticWord: React.FC<KineticWordProps> = ({
     return cue.text;
   };
 
+  const renderMainText = () => {
+    if (cue.emphasis && cue.text.includes(' ') && cue.text.length > 9) {
+      const words = cue.text.split(' ');
+      const mid = Math.ceil(words.length / 2);
+      const line1 = words.slice(0, mid).join(' ');
+      const line2 = words.slice(mid).join(' ');
+      return (
+        <span style={{display: 'inline-flex', flexDirection: 'column', alignItems: 'center'}}>
+          <span>{line1}</span>
+          <span>{line2}</span>
+        </span>
+      );
+    }
+    return cue.text;
+  };
+
   return (
     <div
       style={{
@@ -227,13 +243,14 @@ export const KineticWord: React.FC<KineticWordProps> = ({
         left: `${pos.x * 100}%`,
         top:  `${pos.y * 100}%`,
         transform: `translate(-50%, -50%) translate(${translateX.toFixed(1)}px, ${translateY.toFixed(1)}px) scale(${totalScale.toFixed(4)})`,
-        fontFamily: cue.emphasis ? FONT_FAMILIES.shrikhand : FONT_FAMILIES.hero,
+        fontFamily: cue.emphasis ? FONT_FAMILIES.anton : FONT_FAMILIES.hero,
         fontSize,
         fontWeight: 400,
-        letterSpacing: cue.letterSpacing ?? (cue.emphasis ? '0.025em' : '0.015em'),
-        wordSpacing: cue.emphasis ? '0.18em' : undefined,
-        lineHeight: 1.02,
+        letterSpacing: cue.letterSpacing ?? (cue.emphasis ? '0.02em' : '0.015em'),
+        wordSpacing: cue.emphasis ? '0.16em' : undefined,
+        lineHeight: cue.emphasis ? 0.96 : 1.02,
         padding: pillPad,
+        paddingTop: cue.emphasis ? '0.24em' : undefined,
         borderRadius: pillRadius,
         backgroundColor: pillBg,
         backdropFilter: pillBlur,
@@ -245,12 +262,9 @@ export const KineticWord: React.FC<KineticWordProps> = ({
         textShadow,
         pointerEvents: 'none',
         userSelect: 'none',
-        WebkitTextStroke: cue.emphasis
-          ? `0.6px ${hexWithAlpha(palette.silhouette, 0.5)}`
-          : undefined,
       }}
     >
-      {cue.effect === 'wave' ? renderWaveLetters() : cue.text}
+      {cue.effect === 'wave' ? renderWaveLetters() : renderMainText()}
     </div>
   );
 };
