@@ -179,39 +179,7 @@ export const Sky: React.FC<SkyProps> = ({
           </g>
         )}
 
-        {/* Pinceladas planas de nubes sin desenfoque */}
-        <g filter="url(#flaka-sky-brush)">
-          {clouds.map((c) => {
-            const drift = ambientEnabled ? ((sec * c.speed) % (width * 1.45)) - width * 0.22 : 0;
-            const cx = ambientEnabled
-              ? ((c.x + drift + width * 1.4) % (width * 1.45)) - width * 0.22
-              : c.x;
-            return (
-              <g key={c.id} opacity={Math.min(0.85, c.opacity + 0.15)}>
-                <rect
-                  x={cx - c.rx * 0.95}
-                  y={c.y}
-                  width={c.rx * 1.9}
-                  height={Math.max(6, c.ry * 0.55)}
-                  rx={4}
-                  fill={palette.cloudLight}
-                />
-                {c.puffs.map((p, i) => (
-                  <rect
-                    key={i}
-                    x={cx + p.dx * c.rx - c.rx * 0.36 * p.r}
-                    y={c.y + p.dy * c.ry * 1.2 - c.ry * 0.45 * p.r}
-                    width={c.rx * 0.72 * p.r}
-                    height={Math.max(5, c.ry * 0.9 * p.r)}
-                    rx={3}
-                    fill={palette.cloudShadow}
-                    opacity={0.55}
-                  />
-                ))}
-              </g>
-            );
-          })}
-        </g>
+        {/* Sin barras rectangulares en el cielo */}
       </svg>
     </AbsoluteFill>
   );

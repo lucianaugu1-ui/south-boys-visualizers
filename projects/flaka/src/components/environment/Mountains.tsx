@@ -31,14 +31,18 @@ export const Mountains: React.FC<MountainsProps> = ({layout, palette}) => {
     return d;
   };
 
-  // Una sola montaña baja y opaca al lado izquierdo, sin tapar el sol
-  const singleMountainPeaks = [
-    {x: width * 0.0, y: horizonPx - 42},
-    {x: width * 0.09, y: horizonPx - 68},
-    {x: width * 0.18, y: horizonPx - 48},
-    {x: width * 0.25, y: horizonPx - 26},
-    {x: width * 0.30, y: horizonPx + 2},
-  ];
+  // Pendiente costera suave y natural hasta el mar, al lado izquierdo, sin tapar el sol
+  const smoothSlopePath = `
+    M -10 ${horizonPx + 2}
+    L -10 ${horizonPx - 46}
+    C ${width * 0.07} ${horizonPx - 52},
+      ${width * 0.14} ${horizonPx - 40},
+      ${width * 0.21} ${horizonPx - 18}
+    C ${width * 0.25} ${horizonPx - 6},
+      ${width * 0.28} ${horizonPx + 1},
+      ${width * 0.305} ${horizonPx + 2}
+    Z
+  `;
 
   return (
     <AbsoluteFill style={{pointerEvents: 'none'}}>
@@ -50,14 +54,14 @@ export const Mountains: React.FC<MountainsProps> = ({layout, palette}) => {
       >
         <defs>
           <filter id="flaka-mountain-brush" x="-5%" y="-5%" width="110%" height="110%">
-            <feTurbulence type="fractalNoise" baseFrequency="0.02 0.05" numOctaves="3" seed="23" result="noise" />
-            <feDisplacementMap in="SourceGraphic" in2="noise" scale="4" xChannelSelector="R" yChannelSelector="G" />
+            <feTurbulence type="fractalNoise" baseFrequency="0.015 0.04" numOctaves="3" seed="23" result="noise" />
+            <feDisplacementMap in="SourceGraphic" in2="noise" scale="5" xChannelSelector="R" yChannelSelector="G" />
           </filter>
         </defs>
 
-        {/* Montaña única, baja, opaca y a un lado, sin tapar el sol */}
+        {/* Montaña suave con pendiente natural hasta el mar */}
         <path
-          d={buildMountainPath(singleMountainPeaks, horizonPx + 2)}
+          d={smoothSlopePath}
           fill={palette.silhouette}
           opacity={1}
           filter="url(#flaka-mountain-brush)"

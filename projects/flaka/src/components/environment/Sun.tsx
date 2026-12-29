@@ -38,27 +38,9 @@ export const Sun: React.FC<SunProps> = ({layout, palette, dropProgress}) => {
         </defs>
 
         <g clipPath="url(#flaka-sun-horizon-clip)" opacity={Math.max(0.08, palette.sunVisibility)}>
-          {/* Disco solar plano en color crema con borde de pincel, sin halos difusos */}
+          {/* Disco solar plano en color crema con borde de pincel, sin barras ni halos */}
           <g filter="url(#flaka-sun-brush)">
             <circle cx={cx} cy={cy} r={radius} fill={palette.sunCore} />
-
-            {/* Pinceladas horizontales naranjas cruzando la base del sol */}
-            <rect
-              x={cx - radius * 1.1}
-              y={cy + radius * 0.28}
-              width={radius * 1.45}
-              height={radius * 0.045}
-              rx={3}
-              fill={palette.skyHorizon}
-            />
-            <rect
-              x={cx - radius * 0.35}
-              y={cy + radius * 0.56}
-              width={radius * 1.5}
-              height={radius * 0.038}
-              rx={3}
-              fill={palette.skyMid}
-            />
           </g>
         </g>
       </svg>

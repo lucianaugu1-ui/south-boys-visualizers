@@ -131,14 +131,14 @@ export const KineticWord: React.FC<KineticWordProps> = ({
             <span
               style={{
                 position: 'absolute',
-                left: '56%',
-                top: '-0.18em',
-                transform: 'translateX(-50%) rotate(18deg)',
-                width: '0.13em',
-                height: '0.28em',
-                borderRadius: '0.06em',
+                left: '58%',
+                top: '-0.25em',
+                transform: 'translateX(-50%) rotate(22deg)',
+                width: '0.16em',
+                height: '0.32em',
+                borderRadius: '0.07em',
                 backgroundColor: textColor,
-                boxShadow: `2px 3px 0px ${palette.silhouette}`,
+                boxShadow: `3px 4px 0px ${palette.silhouette}`,
               }}
             />
           </span>
@@ -166,14 +166,14 @@ export const KineticWord: React.FC<KineticWordProps> = ({
             <span
               style={{
                 position: 'absolute',
-                left: '56%',
-                top: '-0.18em',
-                transform: 'translateX(-50%) rotate(18deg)',
-                width: '0.13em',
-                height: '0.28em',
-                borderRadius: '0.06em',
+                left: '58%',
+                top: '-0.25em',
+                transform: 'translateX(-50%) rotate(22deg)',
+                width: '0.16em',
+                height: '0.32em',
+                borderRadius: '0.07em',
                 backgroundColor: textColor,
-                boxShadow: `2px 3px 0px ${palette.silhouette}`,
+                boxShadow: `3px 4px 0px ${palette.silhouette}`,
               }}
             />
           </span>
@@ -211,14 +211,14 @@ export const KineticWord: React.FC<KineticWordProps> = ({
             <span
               style={{
                 position: 'absolute',
-                left: '56%',
-                top: '-0.18em',
-                transform: 'translateX(-50%) rotate(18deg)',
-                width: '0.13em',
-                height: '0.28em',
-                borderRadius: '0.06em',
+                left: '58%',
+                top: '-0.25em',
+                transform: 'translateX(-50%) rotate(22deg)',
+                width: '0.16em',
+                height: '0.32em',
+                borderRadius: '0.07em',
                 backgroundColor: textColor,
-                boxShadow: `2px 3px 0px ${palette.silhouette}`,
+                boxShadow: `3px 4px 0px ${palette.silhouette}`,
               }}
             />
           </span>
