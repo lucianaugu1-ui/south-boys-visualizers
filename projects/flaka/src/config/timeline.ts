@@ -140,7 +140,7 @@ export const FLAKA_TIMELINE: TimelineConfig = {
           endSec: 7.6,
           layer: 'foreground',
           effect: 'fadeDrift',
-          position: {x: 0.52, y: 0.155},
+          position: {x: 0.5, y: 0.335},
         },
         {
           text: 'vámonos a',
@@ -148,7 +148,7 @@ export const FLAKA_TIMELINE: TimelineConfig = {
           endSec: 8.4,
           layer: 'foreground',
           effect: 'fadeDrift',
-          position: {x: 0.52, y: 0.215},
+          position: {x: 0.5, y: 0.368},
         },
         {
           text: 'CAMANÁ',

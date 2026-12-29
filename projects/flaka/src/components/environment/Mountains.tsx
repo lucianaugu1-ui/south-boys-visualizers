@@ -31,38 +31,13 @@ export const Mountains: React.FC<MountainsProps> = ({layout, palette}) => {
     return d;
   };
 
-  // Capa más lejana — montañas muy difusas y bajas
-  const farPeaks = [
-    {x: width * 0.0, y: horizonPx - 15},
-    {x: width * 0.22, y: horizonPx - 42},
-    {x: width * 0.38, y: horizonPx - 28},
-    {x: width * 0.58, y: horizonPx - 55},
-    {x: width * 0.72, y: horizonPx - 38},
-    {x: width * 0.88, y: horizonPx - 48},
-    {x: width * 1.0, y: horizonPx - 22},
-  ];
-
-  // Capa intermedia — colinas más cercanas
-  const midPeaks = [
-    {x: width * 0.0, y: horizonPx - 8},
-    {x: width * 0.18, y: horizonPx - 72},
-    {x: width * 0.35, y: horizonPx - 45},
-    {x: width * 0.52, y: horizonPx - 88},
-    {x: width * 0.68, y: horizonPx - 62},
-    {x: width * 0.82, y: horizonPx - 78},
-    {x: width * 1.0, y: horizonPx - 35},
-  ];
-
-  // Capa frontal — cerros más cercanos y definidos
-  const nearPeaks = [
-    {x: width * 0.0, y: horizonPx + 5},
-    {x: width * 0.12, y: horizonPx - 95},
-    {x: width * 0.28, y: horizonPx - 62},
-    {x: width * 0.42, y: horizonPx - 115},
-    {x: width * 0.58, y: horizonPx - 72},
-    {x: width * 0.75, y: horizonPx - 102},
-    {x: width * 0.92, y: horizonPx - 55},
-    {x: width * 1.0, y: horizonPx + 5},
+  // Una sola montaña baja y opaca al lado izquierdo, sin tapar el sol
+  const singleMountainPeaks = [
+    {x: width * 0.0, y: horizonPx - 42},
+    {x: width * 0.09, y: horizonPx - 68},
+    {x: width * 0.18, y: horizonPx - 48},
+    {x: width * 0.25, y: horizonPx - 26},
+    {x: width * 0.30, y: horizonPx + 2},
   ];
 
   return (
@@ -80,27 +55,11 @@ export const Mountains: React.FC<MountainsProps> = ({layout, palette}) => {
           </filter>
         </defs>
 
-        {/* Capa lejana — franja plana naranja-ladrillo con borde de pincel */}
+        {/* Montaña única, baja, opaca y a un lado, sin tapar el sol */}
         <path
-          d={buildMountainPath(farPeaks, horizonPx + 2)}
-          fill={palette.cloudShadow}
-          opacity={0.42}
-          filter="url(#flaka-mountain-brush)"
-        />
-
-        {/* Capa intermedia — franja plana rojo ladrillo */}
-        <path
-          d={buildMountainPath(midPeaks, horizonPx + 2)}
-          fill={palette.oceanFar}
-          opacity={0.62}
-          filter="url(#flaka-mountain-brush)"
-        />
-
-        {/* Capa frontal — silueta marrón oscuro con borde de pincel */}
-        <path
-          d={buildMountainPath(nearPeaks, horizonPx + 2)}
+          d={buildMountainPath(singleMountainPeaks, horizonPx + 2)}
           fill={palette.silhouette}
-          opacity={0.78}
+          opacity={1}
           filter="url(#flaka-mountain-brush)"
         />
       </svg>

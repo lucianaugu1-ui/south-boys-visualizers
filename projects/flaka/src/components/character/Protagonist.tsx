@@ -46,33 +46,32 @@ export const Protagonist: React.FC<ProtagonistProps> = ({
     ? 0.65 + 0.35 * Math.pow(0.5 + 0.5 * Math.sin(sec * 0.9), 4)
     : 0.9;
 
-  const rimC = hexWithAlpha(palette.rimLight, palette.rimOpacity * 0.58);
-  const rimC2 = hexWithAlpha(palette.rimLight, palette.rimOpacity * 0.48);
+  const rimC = '#FFB35C';
+  const rimC2 = '#FFB35C';
 
   return (
     <AbsoluteFill style={{pointerEvents: 'none'}}>
 
-      {/* ── Silla de playa — parte trasera ── */}
+      {/* ── Silla de playa — parte trasera (sin óvalo negro de sombra) ── */}
       <svg width={width} height={height} viewBox={`0 0 ${width} ${height}`}
         style={{position: 'absolute', inset: 0}}>
         <g transform={`translate(${px} ${py}) scale(${chairScale})`}>
-          <ellipse cx={16} cy={42} rx={172} ry={24} fill="#08060A" opacity={0.62} />
           <g strokeLinecap="round" strokeLinejoin="round">
             <path d="M -134 -126 L -48 48" stroke="#140D11" strokeWidth={13} />
             <path d="M -42 -152 L 42 28"  stroke="#140D11" strokeWidth={13} />
-            <path d="M -38 -150 L 44 26"  stroke={rimC} strokeWidth={2.2} />
+            <path d="M -38 -150 L 44 26"  stroke={rimC} strokeWidth={2.8} />
             <path d="M -130 -118 L -42 -146 L 40 -22 L 92 10 L -40 16 Z"
               fill="#191016" opacity={0.95} />
             <path d="M -140 -124 L -36 -154" stroke="#140D11" strokeWidth={11} />
-            <path d="M -136 -126 L -36 -155" stroke={rimC2} strokeWidth={2} />
+            <path d="M -136 -126 L -36 -155" stroke={rimC2} strokeWidth={2.6} />
             <path d="M -60 48 L 86 -14"  stroke="#140D11" strokeWidth={12} />
             <path d="M 18 -22 L 106 46"  stroke="#140D11" strokeWidth={12} />
-            <path d="M 22 -20 L 108 44"  stroke={hexWithAlpha(palette.rimLight, palette.rimOpacity * 0.52)} strokeWidth={2} />
+            <path d="M 22 -20 L 108 44"  stroke={rimC} strokeWidth={2.6} />
           </g>
         </g>
       </svg>
 
-      {/* ── Imagen del protagonista ── */}
+      {/* ── Imagen del protagonista (con contorno naranja claro, misma forma y pose) ── */}
       <div
         style={{
           position: 'absolute',
@@ -82,9 +81,16 @@ export const Protagonist: React.FC<ProtagonistProps> = ({
           height: imgSize,
           transform: `rotate(${subtleTilt.toFixed(2)}deg)`,
           transformOrigin: '50% 60%',
-          filter: palette.starsOpacity > 0.35
-            ? `brightness(${(1 - palette.starsOpacity * 0.25).toFixed(2)})`
-            : undefined,
+          filter: [
+            'drop-shadow(2px 0 0 #FFB35C)',
+            'drop-shadow(-2px 0 0 #FFB35C)',
+            'drop-shadow(0 -2px 0 #FFB35C)',
+            palette.starsOpacity > 0.35
+              ? `brightness(${(1 - palette.starsOpacity * 0.25).toFixed(2)})`
+              : '',
+          ]
+            .filter(Boolean)
+            .join(' '),
         }}
       >
         <Img

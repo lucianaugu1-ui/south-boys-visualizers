@@ -133,18 +133,29 @@ export const Sky: React.FC<SkyProps> = ({
         style={{display: 'block'}}
       >
         <defs>
-          <filter id="flaka-sky-brush" x="-5%" y="-5%" width="110%" height="110%">
-            <feTurbulence type="fractalNoise" baseFrequency="0.015 0.08" numOctaves="3" seed="17" result="noise" />
-            <feDisplacementMap in="SourceGraphic" in2="noise" scale="5" xChannelSelector="R" yChannelSelector="G" />
+          <filter id="flaka-sky-brush" x="-8%" y="-8%" width="116%" height="116%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.008 0.035" numOctaves="3" seed="17" result="noise" />
+            <feDisplacementMap in="SourceGraphic" in2="noise" scale="16" xChannelSelector="R" yChannelSelector="G" />
           </filter>
         </defs>
 
-        {/* Franjas planas de color estilo póster pintado */}
+        {/* 3 zonas amplias de color con borde de pincel suave (sin franjas rectas) */}
+        <rect x={-10} y={-10} width={width + 20} height={horizonPx + 20} fill={palette.skyTop} />
         <g filter="url(#flaka-sky-brush)">
-          <rect x={-10} y={-10} width={width + 20} height={horizonPx * 0.28 + 14} fill={palette.skyTop} />
-          <rect x={-10} y={horizonPx * 0.26} width={width + 20} height={horizonPx * 0.34} fill={palette.skyMid} />
-          <rect x={-10} y={horizonPx * 0.58} width={width + 20} height={horizonPx * 0.26} fill={palette.skyHorizon} />
-          <rect x={-10} y={horizonPx * 0.82} width={width + 20} height={horizonPx * 0.20 + 10} fill={palette.sunOuter} />
+          <path
+            d={`M -20 ${horizonPx * 0.30}
+                Q ${width * 0.32} ${horizonPx * 0.25}, ${width * 0.65} ${horizonPx * 0.33}
+                T ${width + 20} ${horizonPx * 0.28}
+                L ${width + 20} ${horizonPx + 20} L -20 ${horizonPx + 20} Z`}
+            fill={palette.skyMid}
+          />
+          <path
+            d={`M -20 ${horizonPx * 0.65}
+                Q ${width * 0.35} ${horizonPx * 0.69}, ${width * 0.7} ${horizonPx * 0.61}
+                T ${width + 20} ${horizonPx * 0.66}
+                L ${width + 20} ${horizonPx + 20} L -20 ${horizonPx + 20} Z`}
+            fill={palette.skyHorizon}
+          />
         </g>
 
         {/* Estrellas (visibles en crepúsculo y noche) */}

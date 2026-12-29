@@ -112,16 +112,43 @@ export const KineticWord: React.FC<KineticWordProps> = ({
   const translateX = breezeSlide + disperseX;
   const translateY = heroRiseY + driftY;
 
-  // ── Fondo pill para secundarias (sólido, sin blur) ───────────────────────
-  const pillBg      = !cue.emphasis ? hexWithAlpha(palette.silhouette, 0.88) : 'transparent';
-  const pillPad     = !cue.emphasis ? '5px 18px' : '0 20px';
-  const pillRadius  = !cue.emphasis ? '6px'      : '0';
+  // ── Sin caja de fondo para frases secundarias ───────────────────────────
+  const pillBg      = 'transparent';
+  const pillPad     = '0';
+  const pillRadius  = '0';
   const pillBlur    = undefined;
 
   // ── Wave letters (CADERAS) ────────────────────────────────────────────────
   const renderWaveLetters = () => {
     const chars = Array.from(cue.text);
-    return (
+    const renderTextWithVisibleAccents = () => {
+    if (cue.text === 'CAMANÁ') {
+      return (
+        <span style={{display: 'inline-block'}}>
+          CAMAN
+          <span style={{position: 'relative', display: 'inline-block'}}>
+            A
+            <span
+              style={{
+                position: 'absolute',
+                left: '56%',
+                top: '-0.18em',
+                transform: 'translateX(-50%) rotate(18deg)',
+                width: '0.13em',
+                height: '0.28em',
+                borderRadius: '0.06em',
+                backgroundColor: textColor,
+                boxShadow: `2px 3px 0px ${palette.silhouette}`,
+              }}
+            />
+          </span>
+        </span>
+      );
+    }
+    return cue.text;
+  };
+
+  return (
       <span style={{display: 'inline-flex', alignItems: 'baseline'}}>
         {chars.map((char, idx) => {
           const phase = beatPhase * 1.4 - idx * 0.58;
@@ -129,7 +156,34 @@ export const KineticWord: React.FC<KineticWordProps> = ({
           const rot = staticOverride ? 0 : Math.cos(phase) * 4.2;
           // Cada letra pulsa levemente en escala al ritmo
           const sc  = staticOverride ? 1 : 0.94 + 0.06 * Math.sin(phase + idx * 0.3);
-          return (
+          const renderTextWithVisibleAccents = () => {
+    if (cue.text === 'CAMANÁ') {
+      return (
+        <span style={{display: 'inline-block'}}>
+          CAMAN
+          <span style={{position: 'relative', display: 'inline-block'}}>
+            A
+            <span
+              style={{
+                position: 'absolute',
+                left: '56%',
+                top: '-0.18em',
+                transform: 'translateX(-50%) rotate(18deg)',
+                width: '0.13em',
+                height: '0.28em',
+                borderRadius: '0.06em',
+                backgroundColor: textColor,
+                boxShadow: `2px 3px 0px ${palette.silhouette}`,
+              }}
+            />
+          </span>
+        </span>
+      );
+    }
+    return cue.text;
+  };
+
+  return (
             <span
               key={idx}
               style={{
@@ -145,6 +199,33 @@ export const KineticWord: React.FC<KineticWordProps> = ({
         })}
       </span>
     );
+  };
+
+  const renderTextWithVisibleAccents = () => {
+    if (cue.text === 'CAMANÁ') {
+      return (
+        <span style={{display: 'inline-block'}}>
+          CAMAN
+          <span style={{position: 'relative', display: 'inline-block'}}>
+            A
+            <span
+              style={{
+                position: 'absolute',
+                left: '56%',
+                top: '-0.18em',
+                transform: 'translateX(-50%) rotate(18deg)',
+                width: '0.13em',
+                height: '0.28em',
+                borderRadius: '0.06em',
+                backgroundColor: textColor,
+                boxShadow: `2px 3px 0px ${palette.silhouette}`,
+              }}
+            />
+          </span>
+        </span>
+      );
+    }
+    return cue.text;
   };
 
   return (
@@ -176,7 +257,7 @@ export const KineticWord: React.FC<KineticWordProps> = ({
           : undefined,
       }}
     >
-      {cue.effect === 'wave' ? renderWaveLetters() : cue.text}
+      {cue.effect === 'wave' ? renderWaveLetters() : renderTextWithVisibleAccents()}
     </div>
   );
 };

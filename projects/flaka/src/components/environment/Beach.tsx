@@ -80,22 +80,6 @@ export const Beach: React.FC<BeachProps> = ({
           filter="url(#flaka-beach-brush)"
         />
 
-        {/* Trazos de hierba/pasto costero pintados en el primer plano derecho */}
-        <g stroke={palette.silhouette} strokeWidth={3.2} strokeLinecap="round" fill="none" filter="url(#flaka-beach-brush)">
-          {Array.from({length: 22}).map((_, idx) => {
-            const gx = width * (0.58 + idx * 0.019);
-            const gy = sY + height * (0.09 + (idx % 3) * 0.008);
-            const h = 24 + (idx % 4) * 14;
-            const lean = 8 + (idx % 5) * 4;
-            return (
-              <path
-                key={idx}
-                d={`M ${gx.toFixed(1)} ${gy.toFixed(1)} Q ${(gx + lean * 0.4).toFixed(1)} ${(gy - h * 0.55).toFixed(1)} ${(gx + lean).toFixed(1)} ${(gy - h).toFixed(1)}`}
-              />
-            );
-          })}
-        </g>
-
         {/* Pinceladas planas de reflejo en la arena sin gradientes */}
         <g fill={palette.rimLight} opacity={0.28}>
           <rect x={width * 0.42} y={sY + height * 0.068} width={width * 0.24} height={4} rx={2} />

@@ -80,17 +80,33 @@ export const Ocean: React.FC<OceanProps> = ({
     <AbsoluteFill style={{pointerEvents: 'none'}}>
       <svg width={width} height={height} viewBox={`0 0 ${width} ${height}`}>
         <defs>
-          <filter id="flaka-ocean-brush" x="-5%" y="-5%" width="110%" height="110%">
+          <filter id="flaka-ocean-brush" x="-8%" y="-8%" width="116%" height="116%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.009 0.04" numOctaves="3" seed="31" result="noise" />
+            <feDisplacementMap in="SourceGraphic" in2="noise" scale="14" xChannelSelector="R" yChannelSelector="G" />
+          </filter>
+          <filter id="flaka-glitter-brush" x="-5%" y="-5%" width="110%" height="110%">
             <feTurbulence type="fractalNoise" baseFrequency="0.02 0.09" numOctaves="3" seed="31" result="noise" />
             <feDisplacementMap in="SourceGraphic" in2="noise" scale="4.5" xChannelSelector="R" yChannelSelector="G" />
           </filter>
         </defs>
 
-        {/* Franjas planas del océano (rojo ladrillo -> marrón rojizo -> marrón oscuro) */}
+        {/* 3 zonas amplias de color en el mar con borde de pincel suave */}
+        <rect x={-10} y={topY} width={width + 20} height={oceanH + 60} fill={palette.oceanFar} />
         <g filter="url(#flaka-ocean-brush)">
-          <rect x={-10} y={topY} width={width + 20} height={oceanH * 0.36} fill={palette.oceanFar} />
-          <rect x={-10} y={topY + oceanH * 0.34} width={width + 20} height={oceanH * 0.38} fill={palette.oceanMid} />
-          <rect x={-10} y={topY + oceanH * 0.70} width={width + 20} height={oceanH * 0.36 + 60} fill={palette.oceanNear} />
+          <path
+            d={`M -20 ${topY + oceanH * 0.35}
+                Q ${width * 0.3} ${topY + oceanH * 0.31}, ${width * 0.65} ${topY + oceanH * 0.38}
+                T ${width + 20} ${topY + oceanH * 0.34}
+                L ${width + 20} ${topY + oceanH + 60} L -20 ${topY + oceanH + 60} Z`}
+            fill={palette.oceanMid}
+          />
+          <path
+            d={`M -20 ${topY + oceanH * 0.68}
+                Q ${width * 0.35} ${topY + oceanH * 0.72}, ${width * 0.72} ${topY + oceanH * 0.65}
+                T ${width + 20} ${topY + oceanH * 0.70}
+                L ${width + 20} ${topY + oceanH + 60} L -20 ${topY + oceanH + 60} Z`}
+            fill={palette.oceanNear}
+          />
         </g>
 
         {/* Línea nítida del horizonte en crema */}
@@ -107,7 +123,7 @@ export const Ocean: React.FC<OceanProps> = ({
         {/* Reflejos solares en pinceladas horizontales nítidas (sin blur) */}
         <g
           opacity={Math.max(0.18, palette.sunVisibility) * 0.94}
-          filter="url(#flaka-ocean-brush)"
+          filter="url(#flaka-glitter-brush)"
         >
           {glitters.map((g, idx) => {
             const y = topY + 8 + g.yRatio * (oceanH * 0.84);

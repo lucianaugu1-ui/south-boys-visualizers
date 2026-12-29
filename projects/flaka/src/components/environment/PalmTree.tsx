@@ -120,20 +120,20 @@ export const PalmTree: React.FC<PalmTreeProps> = ({
   const {width, height, palmBase} = layout;
   const isVertical = layout.format === 'vertical';
 
-  // Palmera pegada al borde izquierdo para enmarcar sin tocar ninguna letra (CAMANÁ)
+  // Palmera entera a la izquierda, con la copa visible en el tercio superior
   const baseX = palmBase.x * width;
   const baseY = palmBase.y * height;
-  const crownX = isVertical ? width * 0.018 : width * 0.02;
-  const crownY = isVertical ? height * 0.265 : height * 0.235;
+  const crownX = isVertical ? width * 0.145 : width * 0.14;
+  const crownY = isVertical ? height * 0.22 : height * 0.20;
 
   const fronds = useMemo<FrondConfig[]>(
     () => [
-      // Frondas traseras (enmarcan la esquina superior izquierda sin bajar hacia las letras)
+      // Frondas traseras (copa completa visible en el tercio superior)
       {
         id: 'frond-back-top-right',
-        angleDeg: -54,
-        length: isVertical ? 205 : 220,
-        droop: 75,
+        angleDeg: -45,
+        length: isVertical ? 200 : 210,
+        droop: 80,
         leafletCount: 20,
         maxLeafletLen: 72,
         layer: 'back',
@@ -143,66 +143,66 @@ export const PalmTree: React.FC<PalmTreeProps> = ({
       {
         id: 'frond-back-up-left',
         angleDeg: -148,
-        length: isVertical ? 190 : 190,
-        droop: 85,
-        leafletCount: 16,
-        maxLeafletLen: 70,
+        length: isVertical ? 145 : 165,
+        droop: 65,
+        leafletCount: 15,
+        maxLeafletLen: 60,
         layer: 'back',
         swayPhase: 1.3,
         swayAmpDeg: 1.9,
       },
       {
         id: 'frond-back-low-right',
-        angleDeg: -18,
-        length: isVertical ? 165 : 185,
-        droop: 70,
+        angleDeg: -12,
+        length: isVertical ? 185 : 195,
+        droop: 85,
         leafletCount: 18,
-        maxLeafletLen: 66,
+        maxLeafletLen: 68,
         layer: 'back',
         swayPhase: 2.6,
         swayAmpDeg: 2.6,
       },
       {
         id: 'frond-back-crown',
-        angleDeg: -124,
-        length: isVertical ? 185 : 180,
-        droop: 90,
+        angleDeg: -120,
+        length: isVertical ? 150 : 165,
+        droop: 75,
         leafletCount: 16,
-        maxLeafletLen: 64,
+        maxLeafletLen: 60,
         layer: 'back',
         swayPhase: 3.4,
         swayAmpDeg: 2.0,
       },
-      // Frondas frontales (borde izquierdo, libres de las letras centradas)
+      // Frondas frontales (enteras dentro del lienzo izquierdo)
       {
         id: 'frond-front-hero-right',
-        angleDeg: -34,
-        length: isVertical ? 195 : 215,
-        droop: 80,
+        angleDeg: -26,
+        length: isVertical ? 210 : 220,
+        droop: 90,
         leafletCount: 20,
-        maxLeafletLen: 74,
+        maxLeafletLen: 76,
         layer: 'front',
         swayPhase: 0.85,
         swayAmpDeg: 2.8,
       },
       {
         id: 'frond-front-left-sweep',
-        angleDeg: 162,
-        length: isVertical ? 200 : 200,
-        droop: 95,
-        leafletCount: 16,
-        maxLeafletLen: 72,
+        angleDeg: 165,
+        length: isVertical ? 140 : 155,
+        droop: 75,
+        leafletCount: 15,
+        maxLeafletLen: 60,
         layer: 'front',
         swayPhase: 1.95,
         swayAmpDeg: 2.1,
       },
       {
         id: 'frond-front-steep-right',
-        angleDeg: -4,
-        length: isVertical ? 145 : 165,
-        droop: 65,
-        leafletCount: 16,
-        maxLeafletLen: 62,
+        angleDeg: 8,
+        length: isVertical ? 175 : 185,
+        droop: 95,
+        leafletCount: 18,
+        maxLeafletLen: 66,
         layer: 'front',
         swayPhase: 4.1,
         swayAmpDeg: 2.5,
@@ -211,12 +211,12 @@ export const PalmTree: React.FC<PalmTreeProps> = ({
     [isVertical],
   );
 
-  // Tronco pegado al borde izquierdo
+  // Tronco curvo completo en el lado izquierdo
   const trunkPath = `
-    M ${baseX - 36} ${baseY + 20}
-    C ${baseX - 24} ${height * 0.72}, ${crownX - 32} ${height * 0.50}, ${crownX - 14} ${crownY + 12}
-    L ${crownX + 16} ${crownY + 14}
-    C ${crownX - 4} ${height * 0.50}, ${baseX + 16} ${height * 0.73}, ${baseX + 38} ${baseY + 20}
+    M ${baseX - 28} ${baseY + 20}
+    C ${baseX - 18} ${height * 0.70}, ${crownX - 42} ${height * 0.44}, ${crownX - 13} ${crownY + 12}
+    L ${crownX + 15} ${crownY + 14}
+    C ${crownX - 14} ${height * 0.44}, ${baseX + 20} ${height * 0.71}, ${baseX + 36} ${baseY + 20}
     Z
   `;
 

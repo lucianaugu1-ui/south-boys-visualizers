@@ -35,11 +35,11 @@ export const SmokeCanvas: React.FC<SmokeCanvasProps> = ({
     const origin = getCigaretteTipCoords(layout);
     const t = ambientEnabled ? sec : 0;
 
-    // 3 cintas pintadas de humo sin desenfoque (animadas a 12 fps)
+    // 3 cintas pintadas de humo más grueso sin desenfoque (animadas a 12 fps)
     const ribbons = [
-      {width: 2.2, alpha: 0.45, speed: 1.0, drift: 1.1, height: 225, seed: 1.1},
-      {width: 5.5, alpha: 0.28, speed: 0.78, drift: 1.35, height: 270, seed: 2.7},
-      {width: 9.0, alpha: 0.16, speed: 0.62, drift: 1.65, height: 310, seed: 4.3},
+      {width: 6.5, alpha: 0.62, speed: 1.0, drift: 1.1, height: 245, seed: 1.1},
+      {width: 13.0, alpha: 0.38, speed: 0.78, drift: 1.35, height: 295, seed: 2.7},
+      {width: 20.0, alpha: 0.24, speed: 0.62, drift: 1.65, height: 340, seed: 4.3},
     ];
 
     ribbons.forEach((r) => {

@@ -29,7 +29,6 @@ import {SandWindCanvas} from './components/effects/SandWindCanvas';
 import {SmokeCanvas} from './components/effects/SmokeCanvas';
 import {Boat} from './components/environment/Boat';
 import {Mountains} from './components/environment/Mountains';
-import {Rocks} from './components/environment/Rocks';
 
 export type FlakaVisualizerProps = {
   format?: AspectFormat;
@@ -181,18 +180,8 @@ export const FlakaVisualizer: React.FC<FlakaVisualizerProps> = ({
         {/* Capa 02 — Sol y halo atmosférico */}
         <Sun layout={layout} palette={palette} dropProgress={sunDrop} />
 
-        {/* Capa 02-B — Montañas de fondo estilo Camaná */}
+        {/* Capa 02-B — Montaña única baja y opaca a un lado */}
         <Mountains layout={layout} palette={palette} />
-
-        {/* Capa 09-A — Tipografía en horizonte (CAMANÁ, MAR, SOL, NOCHE, LLAMA) */}
-        <LyricLayer
-          timeline={timeline}
-          layout={layout}
-          palette={palette}
-          sec={sec}
-          depth="horizon"
-          isCoverMode={isCover}
-        />
 
         {/* Capa 04 — Aves cruzando el cielo */}
         <Birds
@@ -226,10 +215,7 @@ export const FlakaVisualizer: React.FC<FlakaVisualizerProps> = ({
           ambientEnabled={ambientEnabled}
         />
 
-        {/* Capa 05-B — Rocas y troncos en la orilla derecha */}
-        <Rocks layout={layout} palette={palette} />
-
-        {/* Capa 06-B — Tronco y frondas traseras de la palmera (12 fps) */}
+        {/* Capa 06 — Palmera entera a la izquierda, detrás de las letras (12 fps) */}
         <PalmTree
           layout={layout}
           palette={palette}
@@ -238,18 +224,6 @@ export const FlakaVisualizer: React.FC<FlakaVisualizerProps> = ({
           swayBoost={swayBoost}
           layer="back"
         />
-
-        {/* Capa 09-B — Tipografía intercalada entre ramas (PALMERAS, CADERAS) */}
-        <LyricLayer
-          timeline={timeline}
-          layout={layout}
-          palette={palette}
-          sec={sec}
-          depth="palm"
-          isCoverMode={isCover}
-        />
-
-        {/* Capa 06-F — Frondas frontales (oclusión real sobre las letras) */}
         <PalmTree
           layout={layout}
           palette={palette}
@@ -257,6 +231,26 @@ export const FlakaVisualizer: React.FC<FlakaVisualizerProps> = ({
           ambientEnabled={ambientEnabled}
           swayBoost={swayBoost}
           layer="front"
+        />
+
+        {/* Capa 09-A — Tipografía en horizonte (CAMANÁ, MAR, SOL, NOCHE, LLAMA) */}
+        <LyricLayer
+          timeline={timeline}
+          layout={layout}
+          palette={palette}
+          sec={sec}
+          depth="horizon"
+          isCoverMode={isCover}
+        />
+
+        {/* Capa 09-B — Tipografía intercalada (PALMERAS, CADERAS) */}
+        <LyricLayer
+          timeline={timeline}
+          layout={layout}
+          palette={palette}
+          sec={sec}
+          depth="palm"
+          isCoverMode={isCover}
         />
 
         {/* Capa 07 — Protagonista (polo, short, bucket hat, cigarrillo) */}
