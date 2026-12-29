@@ -129,7 +129,7 @@ export const FlakaVisualizer: React.FC<FlakaVisualizerProps> = ({
     : windowProgress(
         sec,
         timeline.events.outroReveal.startSec,
-        timeline.events.outroReveal.startSec + 1.4,
+        timeline.events.outroReveal.startSec + 0.4,
       );
 
   // Overlay de transición entre escenas — fade negro de 0.4s en cada corte

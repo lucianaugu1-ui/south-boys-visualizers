@@ -41,7 +41,7 @@ export const FLAKA_TIMELINE: TimelineConfig = {
     starsFadeIn:   {startSec: 18.5, endSec: 21.5},
     phoneCall:     {startSec: 20.5, endSec: 22.2},
     headTurn:      {startSec: 20.5, endSec: 22.2, angleDeg: 11},
-    outroReveal:   {startSec: 21.0, endSec: 23.0},  // Empieza más temprano y dura más
+    outroReveal:   {startSec: 22.0, endSec: 23.0},  // Empieza más temprano y dura más
   },
   scenes: [
     {
@@ -344,7 +344,7 @@ export const FLAKA_TIMELINE: TimelineConfig = {
         {
           text: 'LLAMA',
           startSec: 21.0,
-          endSec: 22.4,
+          endSec: 22.0,
           layer: 'foreground',
           emphasis: true,
           effect: 'glow',
@@ -353,7 +353,7 @@ export const FLAKA_TIMELINE: TimelineConfig = {
         {
           text: 'y yo te busco donde sea',
           startSec: 21.6,
-          endSec: 22.2,  // Termina antes para dejar solo FLAKA + SOUTH BOYS
+          endSec: 22.0,
           layer: 'foreground',
           effect: 'fadeDrift',
           position: {x: 0.54, y: 0.42},
