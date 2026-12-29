@@ -133,38 +133,19 @@ export const Sky: React.FC<SkyProps> = ({
         style={{display: 'block'}}
       >
         <defs>
-          <linearGradient id="flaka-sky-grad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor={palette.skyTop} />
-            <stop offset="46%" stopColor={palette.skyMid} />
-            <stop offset="86%" stopColor={palette.skyHorizon} />
-            <stop offset="100%" stopColor={palette.skyGlow} />
-          </linearGradient>
-
-          <radialGradient
-            id="flaka-sky-sunwash"
-            cx={`${sunCenter.x * 100}%`}
-            cy={`${(horizonY - 0.06) * 100}%`}
-            r="68%"
-          >
-            <stop offset="0%" stopColor={palette.skyGlow} stopOpacity="0.68" />
-            <stop offset="38%" stopColor={palette.sunOuter} stopOpacity="0.28" />
-            <stop offset="100%" stopColor={palette.skyTop} stopOpacity="0" />
-          </radialGradient>
-
-          <filter id="flaka-cloud-soft" x="-20%" y="-80%" width="140%" height="260%">
-            <feGaussianBlur stdDeviation="7" />
+          <filter id="flaka-sky-brush" x="-5%" y="-5%" width="110%" height="110%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.015 0.08" numOctaves="3" seed="17" result="noise" />
+            <feDisplacementMap in="SourceGraphic" in2="noise" scale="5" xChannelSelector="R" yChannelSelector="G" />
           </filter>
-
-          <linearGradient id="flaka-cloud-body" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor={palette.cloudShadow} stopOpacity="0.78" />
-            <stop offset="68%" stopColor={palette.cloudShadow} stopOpacity="0.38" />
-            <stop offset="100%" stopColor={palette.cloudLight} stopOpacity="0.92" />
-          </linearGradient>
         </defs>
 
-        {/* Fondo celeste hasta justo debajo del horizonte */}
-        <rect x={0} y={0} width={width} height={horizonPx + 8} fill="url(#flaka-sky-grad)" />
-        <rect x={0} y={0} width={width} height={horizonPx + 8} fill="url(#flaka-sky-sunwash)" />
+        {/* Franjas planas de color estilo póster pintado */}
+        <g filter="url(#flaka-sky-brush)">
+          <rect x={-10} y={-10} width={width + 20} height={horizonPx * 0.28 + 14} fill={palette.skyTop} />
+          <rect x={-10} y={horizonPx * 0.26} width={width + 20} height={horizonPx * 0.34} fill={palette.skyMid} />
+          <rect x={-10} y={horizonPx * 0.58} width={width + 20} height={horizonPx * 0.26} fill={palette.skyHorizon} />
+          <rect x={-10} y={horizonPx * 0.82} width={width + 20} height={horizonPx * 0.20 + 10} fill={palette.sunOuter} />
+        </g>
 
         {/* Estrellas (visibles en crepúsculo y noche) */}
         {palette.starsOpacity > 0.01 && (
@@ -187,31 +168,33 @@ export const Sky: React.FC<SkyProps> = ({
           </g>
         )}
 
-        {/* Bandas sutiles de nubes cinematográficas */}
-        <g filter="url(#flaka-cloud-soft)">
+        {/* Pinceladas planas de nubes sin desenfoque */}
+        <g filter="url(#flaka-sky-brush)">
           {clouds.map((c) => {
             const drift = ambientEnabled ? ((sec * c.speed) % (width * 1.45)) - width * 0.22 : 0;
             const cx = ambientEnabled
               ? ((c.x + drift + width * 1.4) % (width * 1.45)) - width * 0.22
               : c.x;
             return (
-              <g key={c.id} opacity={c.opacity}>
-                {/* Base alargada iluminada por debajo */}
-                <ellipse
-                  cx={cx}
-                  cy={c.y + c.ry * 0.45}
-                  rx={c.rx * 1.05}
-                  ry={c.ry * 0.7}
-                  fill={hexWithAlpha(palette.cloudLight, 0.72)}
+              <g key={c.id} opacity={Math.min(0.85, c.opacity + 0.15)}>
+                <rect
+                  x={cx - c.rx * 0.95}
+                  y={c.y}
+                  width={c.rx * 1.9}
+                  height={Math.max(6, c.ry * 0.55)}
+                  rx={4}
+                  fill={palette.cloudLight}
                 />
                 {c.puffs.map((p, i) => (
-                  <ellipse
+                  <rect
                     key={i}
-                    cx={cx + p.dx * c.rx}
-                    cy={c.y + p.dy * c.ry * 1.9}
-                    rx={c.rx * 0.46 * p.r}
-                    ry={c.ry * 1.25 * p.r}
-                    fill="url(#flaka-cloud-body)"
+                    x={cx + p.dx * c.rx - c.rx * 0.36 * p.r}
+                    y={c.y + p.dy * c.ry * 1.2 - c.ry * 0.45 * p.r}
+                    width={c.rx * 0.72 * p.r}
+                    height={Math.max(5, c.ry * 0.9 * p.r)}
+                    rx={3}
+                    fill={palette.cloudShadow}
+                    opacity={0.55}
                   />
                 ))}
               </g>

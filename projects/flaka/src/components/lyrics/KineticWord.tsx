@@ -82,12 +82,8 @@ export const KineticWord: React.FC<KineticWordProps> = ({
     ? `rgba(255, ${Math.round(180 + caderasPulse * 60)}, 60, 1)`
     : baseColor;
 
-  // Sombras: drop shadow profundo + glow para palabras hero
-  const drop  = `0 4px 20px ${hexWithAlpha(palette.silhouette, 0.98)}, 0 10px 38px ${hexWithAlpha(palette.silhouette, 0.82)}`;
-  const glow  = `0 0 55px ${hexWithAlpha(palette.textAccent, 0.55)}, 0 0 22px ${hexWithAlpha(palette.skyGlow, 0.4)}`;
-  const textShadow = (cue.effect === 'glow' || isDarkSky || isCADERAS)
-    ? `${glow}, ${drop}`
-    : drop;
+  // Sombra dura tipo póster impreso (sin brillos ni sombras difusas)
+  const textShadow = `3px 4px 0px ${palette.silhouette}`;
 
   // ── Transformaciones cinematográficas ─────────────────────────────────────
 
@@ -116,11 +112,11 @@ export const KineticWord: React.FC<KineticWordProps> = ({
   const translateX = breezeSlide + disperseX;
   const translateY = heroRiseY + driftY;
 
-  // ── Fondo pill para secundarias ───────────────────────────────────────────
-  const pillBg      = !cue.emphasis ? hexWithAlpha(palette.silhouette, 0.48) : 'transparent';
+  // ── Fondo pill para secundarias (sólido, sin blur) ───────────────────────
+  const pillBg      = !cue.emphasis ? hexWithAlpha(palette.silhouette, 0.88) : 'transparent';
   const pillPad     = !cue.emphasis ? '5px 18px' : '0 20px';
-  const pillRadius  = !cue.emphasis ? '999px'    : '0';
-  const pillBlur    = !cue.emphasis ? 'blur(8px)' : undefined;
+  const pillRadius  = !cue.emphasis ? '6px'      : '0';
+  const pillBlur    = undefined;
 
   // ── Wave letters (CADERAS) ────────────────────────────────────────────────
   const renderWaveLetters = () => {

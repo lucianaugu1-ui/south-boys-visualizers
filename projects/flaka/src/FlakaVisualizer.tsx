@@ -50,6 +50,8 @@ export const FlakaVisualizer: React.FC<FlakaVisualizerProps> = ({
   const {fps} = useVideoConfig();
   const isCover = mode === 'cover';
   const sec = isCover ? 0 : frame / fps;
+  // Cadencia de 12 fps para humo, olas y hojas
+  const sec12 = isCover ? 0 : Math.floor(sec * 12) / 12;
   const ambientEnabled = !isCover;
 
   const layout = format === 'horizontal' ? LAYOUT_HORIZONTAL : LAYOUT_VERTICAL;
@@ -164,7 +166,7 @@ export const FlakaVisualizer: React.FC<FlakaVisualizerProps> = ({
         style={{
           transform: `translate(${camera.panX.toFixed(2)}px, ${camera.panY.toFixed(2)}px) scale(${camera.zoom.toFixed(4)})`,
           transformOrigin: '50% 52%',
-          translate: '40.9px -279.9px',
+          translate: '-3.7px -12px',
           color: '#1f2428'
         }}
       >
@@ -208,11 +210,11 @@ export const FlakaVisualizer: React.FC<FlakaVisualizerProps> = ({
           ambientEnabled={ambientEnabled}
         />
 
-        {/* Capa 03 — Océano, olas y reflejos solares */}
+        {/* Capa 03 — Océano, olas y reflejos solares en pinceladas (12 fps) */}
         <Ocean
           layout={layout}
           palette={palette}
-          sec={sec}
+          sec={sec12}
           ambientEnabled={ambientEnabled}
         />
 
@@ -227,11 +229,11 @@ export const FlakaVisualizer: React.FC<FlakaVisualizerProps> = ({
         {/* Capa 05-B — Rocas y troncos en la orilla derecha */}
         <Rocks layout={layout} palette={palette} />
 
-        {/* Capa 06-B — Tronco y frondas traseras de la palmera */}
+        {/* Capa 06-B — Tronco y frondas traseras de la palmera (12 fps) */}
         <PalmTree
           layout={layout}
           palette={palette}
-          sec={sec}
+          sec={sec12}
           ambientEnabled={ambientEnabled}
           swayBoost={swayBoost}
           layer="back"
@@ -251,7 +253,7 @@ export const FlakaVisualizer: React.FC<FlakaVisualizerProps> = ({
         <PalmTree
           layout={layout}
           palette={palette}
-          sec={sec}
+          sec={sec12}
           ambientEnabled={ambientEnabled}
           swayBoost={swayBoost}
           layer="front"
@@ -313,11 +315,11 @@ export const FlakaVisualizer: React.FC<FlakaVisualizerProps> = ({
           />
         )}
 
-        {/* Capa 10 — Humo, partículas de arena, neblina cálida y grano 35mm */}
+        {/* Capa 10 — Humo (12 fps), partículas de arena y grano de papel */}
         <SmokeCanvas
           layout={layout}
           palette={palette}
-          sec={sec}
+          sec={sec12}
           ambientEnabled={ambientEnabled}
         />
         <SandWindCanvas
@@ -332,14 +334,14 @@ export const FlakaVisualizer: React.FC<FlakaVisualizerProps> = ({
           vignetteColor={palette.silhouette}
           horizonY={layout.horizonY}
           sunX={layout.sunCenter.x}
-          warmHazeOpacity={0.2 * Math.max(0.25, palette.sunVisibility)}
-          vignetteOpacity={0.44}
+          warmHazeOpacity={0}
+          vignetteOpacity={0}
         />
         <FilmGrain
           frame={frame}
           width={layout.width}
           height={layout.height}
-          opacity={0.055}
+          opacity={0.11}
         />
 
         {/* Overlay de transición entre escenas */}

@@ -198,13 +198,12 @@ export const Protagonist: React.FC<ProtagonistProps> = ({
             opacity={0.85}
           />
 
-          {/* ── Brasa encendida ── */}
-          <circle cx={cigTipX} cy={cigTipY} r={22} fill="url(#flaka-ember-glow)" />
-          <circle cx={cigTipX} cy={cigTipY} r={3.5}
-            fill="#FFF8C0" opacity={emberPulse} />
-          <circle cx={cigTipX} cy={cigTipY} r={6}
-            fill="none" stroke="#FF9429" strokeWidth={2}
-            opacity={emberPulse * 0.75} />
+          {/* ── Brasa encendida (pintada plana, sin brillo difuso) ── */}
+          <circle cx={cigTipX} cy={cigTipY} r={4.2}
+            fill="#FFF2BA" opacity={emberPulse} />
+          <circle cx={cigTipX} cy={cigTipY} r={6.5}
+            fill="none" stroke="#F28824" strokeWidth={2}
+            opacity={emberPulse * 0.85} />
           {/* Chispita aleatoria determinista */}
           {ambientEnabled && (
             <circle

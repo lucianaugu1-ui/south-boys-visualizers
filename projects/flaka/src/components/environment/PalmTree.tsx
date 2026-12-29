@@ -120,22 +120,22 @@ export const PalmTree: React.FC<PalmTreeProps> = ({
   const {width, height, palmBase} = layout;
   const isVertical = layout.format === 'vertical';
 
-  // Posición base del tronco y la corona (más equilibrada para no invadir el título superior)
+  // Palmera pegada al borde izquierdo para enmarcar sin tocar ninguna letra (CAMANÁ)
   const baseX = palmBase.x * width;
   const baseY = palmBase.y * height;
-  const crownX = isVertical ? width * 0.245 : width * 0.235;
-  const crownY = isVertical ? height * 0.325 : height * 0.265;
+  const crownX = isVertical ? width * 0.018 : width * 0.02;
+  const crownY = isVertical ? height * 0.265 : height * 0.235;
 
   const fronds = useMemo<FrondConfig[]>(
     () => [
-      // Frondas traseras (detrás de la tipografía PALMERAS)
+      // Frondas traseras (enmarcan la esquina superior izquierda sin bajar hacia las letras)
       {
         id: 'frond-back-top-right',
-        angleDeg: -34,
-        length: isVertical ? 520 : 470,
-        droop: 210,
-        leafletCount: 30,
-        maxLeafletLen: 126,
+        angleDeg: -54,
+        length: isVertical ? 205 : 220,
+        droop: 75,
+        leafletCount: 20,
+        maxLeafletLen: 72,
         layer: 'back',
         swayPhase: 0.2,
         swayAmpDeg: 2.3,
@@ -143,21 +143,21 @@ export const PalmTree: React.FC<PalmTreeProps> = ({
       {
         id: 'frond-back-up-left',
         angleDeg: -148,
-        length: isVertical ? 360 : 340,
-        droop: 150,
-        leafletCount: 22,
-        maxLeafletLen: 102,
+        length: isVertical ? 190 : 190,
+        droop: 85,
+        leafletCount: 16,
+        maxLeafletLen: 70,
         layer: 'back',
         swayPhase: 1.3,
         swayAmpDeg: 1.9,
       },
       {
         id: 'frond-back-low-right',
-        angleDeg: 10,
-        length: isVertical ? 450 : 420,
-        droop: 225,
-        leafletCount: 26,
-        maxLeafletLen: 118,
+        angleDeg: -18,
+        length: isVertical ? 165 : 185,
+        droop: 70,
+        leafletCount: 18,
+        maxLeafletLen: 66,
         layer: 'back',
         swayPhase: 2.6,
         swayAmpDeg: 2.6,
@@ -165,22 +165,22 @@ export const PalmTree: React.FC<PalmTreeProps> = ({
       {
         id: 'frond-back-crown',
         angleDeg: -124,
-        length: isVertical ? 330 : 300,
-        droop: 165,
-        leafletCount: 22,
-        maxLeafletLen: 92,
+        length: isVertical ? 185 : 180,
+        droop: 90,
+        leafletCount: 16,
+        maxLeafletLen: 64,
         layer: 'back',
         swayPhase: 3.4,
         swayAmpDeg: 2.0,
       },
-      // Frondas frontales (cruzan POR DELANTE de PALMERAS y CAMANÁ)
+      // Frondas frontales (borde izquierdo, libres de las letras centradas)
       {
         id: 'frond-front-hero-right',
-        angleDeg: -12,
-        length: isVertical ? 590 : 530,
-        droop: 255,
-        leafletCount: 32,
-        maxLeafletLen: 138,
+        angleDeg: -34,
+        length: isVertical ? 195 : 215,
+        droop: 80,
+        leafletCount: 20,
+        maxLeafletLen: 74,
         layer: 'front',
         swayPhase: 0.85,
         swayAmpDeg: 2.8,
@@ -188,21 +188,21 @@ export const PalmTree: React.FC<PalmTreeProps> = ({
       {
         id: 'frond-front-left-sweep',
         angleDeg: 162,
-        length: isVertical ? 390 : 355,
-        droop: 190,
-        leafletCount: 24,
-        maxLeafletLen: 112,
+        length: isVertical ? 200 : 200,
+        droop: 95,
+        leafletCount: 16,
+        maxLeafletLen: 72,
         layer: 'front',
         swayPhase: 1.95,
         swayAmpDeg: 2.1,
       },
       {
         id: 'frond-front-steep-right',
-        angleDeg: 26,
-        length: isVertical ? 400 : 370,
-        droop: 235,
-        leafletCount: 24,
-        maxLeafletLen: 108,
+        angleDeg: -4,
+        length: isVertical ? 145 : 165,
+        droop: 65,
+        leafletCount: 16,
+        maxLeafletLen: 62,
         layer: 'front',
         swayPhase: 4.1,
         swayAmpDeg: 2.5,
@@ -211,19 +211,13 @@ export const PalmTree: React.FC<PalmTreeProps> = ({
     [isVertical],
   );
 
-  // Tronco curvado con elegancia natural (arco cóncavo mirando al océano)
+  // Tronco pegado al borde izquierdo
   const trunkPath = `
-    M ${baseX - 48} ${baseY + 20}
-    C ${baseX - 72} ${height * 0.72}, ${crownX - 96} ${height * 0.50}, ${crownX - 18} ${crownY + 12}
-    L ${crownX + 18} ${crownY + 14}
-    C ${crownX - 52} ${height * 0.50}, ${baseX - 12} ${height * 0.73}, ${baseX + 38} ${baseY + 20}
+    M ${baseX - 36} ${baseY + 20}
+    C ${baseX - 24} ${height * 0.72}, ${crownX - 32} ${height * 0.50}, ${crownX - 14} ${crownY + 12}
+    L ${crownX + 16} ${crownY + 14}
+    C ${crownX - 4} ${height * 0.50}, ${baseX + 16} ${height * 0.73}, ${baseX + 38} ${baseY + 20}
     Z
-  `;
-
-  // Luz de contorno solar en el borde derecho del tronco
-  const trunkRimPath = `
-    M ${crownX + 17} ${crownY + 16}
-    C ${crownX - 52} ${height * 0.50}, ${baseX - 12} ${height * 0.73}, ${baseX + 36} ${baseY + 10}
   `;
 
   const activeFronds = fronds.filter((f) => f.layer === layer);
@@ -231,28 +225,27 @@ export const PalmTree: React.FC<PalmTreeProps> = ({
   return (
     <AbsoluteFill style={{pointerEvents: 'none'}}>
       <svg width={width} height={height} viewBox={`0 0 ${width} ${height}`}>
-        {/* Solo dibujamos tronco y cocos en la capa trasera */}
+        <defs>
+          <filter id="flaka-palm-brush" x="-10%" y="-10%" width="120%" height="120%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.03 0.06" numOctaves="2" seed="5" result="noise" />
+            <feDisplacementMap in="SourceGraphic" in2="noise" scale="3" xChannelSelector="R" yChannelSelector="G" />
+          </filter>
+        </defs>
+
+        {/* Tronco y cocos en marrón oscuro plano */}
         {layer === 'back' && (
-          <g>
+          <g filter="url(#flaka-palm-brush)">
             <path d={trunkPath} fill={palette.silhouette} />
-            <path
-              d={trunkRimPath}
-              fill="none"
-              stroke={hexWithAlpha(palette.rimLight, palette.rimOpacity * 0.58)}
-              strokeWidth={3.2}
-              strokeLinecap="round"
-            />
-            {/* Racimo de cocos en la copa */}
             <g fill={palette.silhouette}>
-              <circle cx={crownX + 18} cy={crownY + 26} r={16} />
-              <circle cx={crownX - 14} cy={crownY + 30} r={14} />
-              <circle cx={crownX + 2} cy={crownY + 38} r={15} />
+              <circle cx={crownX + 16} cy={crownY + 24} r={14} />
+              <circle cx={crownX - 12} cy={crownY + 28} r={13} />
+              <circle cx={crownX + 2} cy={crownY + 35} r={14} />
             </g>
           </g>
         )}
 
-        {/* Hojas individuales con balanceo suave orgánico */}
-        <g>
+        {/* Hojas individuales con borde de pincel y sin brillos */}
+        <g filter="url(#flaka-palm-brush)">
           {activeFronds.map((f) => {
             const swayDeg = ambientEnabled
               ? organicWave(sec * 0.9, f.swayPhase) * f.swayAmpDeg * swayBoost
@@ -275,15 +268,7 @@ export const PalmTree: React.FC<PalmTreeProps> = ({
                   d={spine}
                   fill="none"
                   stroke={palette.silhouette}
-                  strokeWidth={8.5}
-                  strokeLinecap="round"
-                />
-                {/* Sutil brillo dorado en el borde superior del raquis */}
-                <path
-                  d={spine}
-                  fill="none"
-                  stroke={hexWithAlpha(palette.rimLight, palette.rimOpacity * 0.25)}
-                  strokeWidth={2}
+                  strokeWidth={7.5}
                   strokeLinecap="round"
                 />
                 <path d={leaflets} fill={palette.silhouette} />

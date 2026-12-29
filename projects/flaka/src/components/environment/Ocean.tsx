@@ -80,93 +80,82 @@ export const Ocean: React.FC<OceanProps> = ({
     <AbsoluteFill style={{pointerEvents: 'none'}}>
       <svg width={width} height={height} viewBox={`0 0 ${width} ${height}`}>
         <defs>
-          <linearGradient id="flaka-ocean-grad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor={palette.oceanFar} />
-            <stop offset="32%" stopColor={palette.oceanMid} />
-            <stop offset="78%" stopColor={palette.oceanNear} />
-            <stop offset="100%" stopColor={palette.sandShadow} />
-          </linearGradient>
-
-          <radialGradient
-            id="flaka-ocean-sun-pool"
-            cx={`${sunCenter.x * 100}%`}
-            cy="0%"
-            r="62%"
-          >
-            <stop
-              offset="0%"
-              stopColor={palette.oceanHighlight}
-              stopOpacity={0.55 * Math.max(0.18, palette.sunVisibility)}
-            />
-            <stop
-              offset="46%"
-              stopColor={palette.sunOuter}
-              stopOpacity={0.2 * Math.max(0.12, palette.sunVisibility)}
-            />
-            <stop offset="100%" stopColor={palette.oceanMid} stopOpacity="0" />
-          </radialGradient>
-          <filter id="flaka-glitter-soft" x="-15%" y="-120%" width="130%" height="340%">
-            <feGaussianBlur stdDeviation="2.0" />
+          <filter id="flaka-ocean-brush" x="-5%" y="-5%" width="110%" height="110%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.02 0.09" numOctaves="3" seed="31" result="noise" />
+            <feDisplacementMap in="SourceGraphic" in2="noise" scale="4.5" xChannelSelector="R" yChannelSelector="G" />
           </filter>
         </defs>
 
-        {/* Masa base del océano */}
-        <rect x={0} y={topY} width={width} height={oceanH + 60} fill="url(#flaka-ocean-grad)" />
-        <rect x={0} y={topY} width={width} height={oceanH} fill="url(#flaka-ocean-sun-pool)" />
+        {/* Franjas planas del océano (rojo ladrillo -> marrón rojizo -> marrón oscuro) */}
+        <g filter="url(#flaka-ocean-brush)">
+          <rect x={-10} y={topY} width={width + 20} height={oceanH * 0.36} fill={palette.oceanFar} />
+          <rect x={-10} y={topY + oceanH * 0.34} width={width + 20} height={oceanH * 0.38} fill={palette.oceanMid} />
+          <rect x={-10} y={topY + oceanH * 0.70} width={width + 20} height={oceanH * 0.36 + 60} fill={palette.oceanNear} />
+        </g>
 
-        {/* Línea brillante del horizonte */}
+        {/* Línea nítida del horizonte en crema */}
         <line
           x1={0}
           y1={topY + 1}
           x2={width}
           y2={topY + 1}
-          stroke={hexWithAlpha(palette.oceanHighlight, 0.55 * Math.max(0.2, palette.sunVisibility))}
-          strokeWidth={2.2}
+          stroke={palette.sunCore}
+          strokeWidth={2.5}
+          opacity={0.75 * Math.max(0.2, palette.sunVisibility)}
         />
 
-        {/* Columna de reflejos solares suavizados por el oleaje */}
+        {/* Reflejos solares en pinceladas horizontales nítidas (sin blur) */}
         <g
-          opacity={Math.max(0.18, palette.sunVisibility) * 0.88}
-          filter="url(#flaka-glitter-soft)"
+          opacity={Math.max(0.18, palette.sunVisibility) * 0.94}
+          filter="url(#flaka-ocean-brush)"
         >
           {glitters.map((g, idx) => {
             const y = topY + 8 + g.yRatio * (oceanH * 0.84);
             const shimmer = ambientEnabled
-              ? 0.62 + 0.38 * Math.sin(t * 2.1 + g.phase)
+              ? 0.65 + 0.35 * Math.sin(t * 2.1 + g.phase)
               : 0.9;
             const driftX = ambientEnabled ? Math.sin(t * 0.7 + g.phase) * 9 : 0;
-            const w = g.widthRatio * width * (0.88 + 0.14 * shimmer);
+            const w = g.widthRatio * width * (0.9 + 0.16 * shimmer);
+            const h = Math.max(2.5, g.height * 0.95);
+            const x = sunX + g.offsetX + driftX - w / 2;
+            const strokeColor = idx % 3 === 0 ? palette.foam : palette.oceanHighlight;
             return (
-              <ellipse
+              <rect
                 key={idx}
-                cx={sunX + g.offsetX + driftX}
-                cy={y}
-                rx={w / 2}
-                ry={g.height * 0.62}
-                fill={palette.oceanHighlight}
-                opacity={g.alpha * shimmer * 0.78}
+                x={x}
+                y={y - h / 2}
+                width={w}
+                height={h}
+                rx={h / 2}
+                fill={strokeColor}
+                opacity={Math.min(1, g.alpha * shimmer * 0.92)}
               />
             );
           })}
         </g>
 
-        {/* Bandas suaves de olas en profundidad */}
-        <path
-          d={buildWavePath(topY + oceanH * 0.42, 4.5, 1.5, t * 0.55)}
-          fill={hexWithAlpha(palette.oceanMid, 0.48)}
-        />
-        <path
-          d={buildWavePath(topY + oceanH * 0.61, 6.5, 1.35, t * 0.72 + 1.4)}
-          fill={hexWithAlpha(palette.oceanNear, 0.58)}
-        />
-        <path
-          d={buildWavePath(topY + oceanH * 0.74, 8, 1.15, t * 0.88 + 2.6)}
-          fill={hexWithAlpha(palette.foam, 0.22 * Math.max(0.3, palette.sunVisibility + 0.2))}
-        />
-        <path
-          d={buildWavePath(topY + oceanH * 0.765, 7, 1.15, t * 0.88 + 2.55)}
-          fill={hexWithAlpha(palette.oceanNear, 0.88)}
-        />
+        {/* Bandas planas de olas pintadas */}
+        <g filter="url(#flaka-ocean-brush)">
+          <path
+            d={buildWavePath(topY + oceanH * 0.42, 4.5, 1.5, t * 0.55)}
+            fill={palette.oceanMid}
+            opacity={0.82}
+          />
+          <path
+            d={buildWavePath(topY + oceanH * 0.61, 6.5, 1.35, t * 0.72 + 1.4)}
+            fill={palette.oceanNear}
+            opacity={0.88}
+          />
+          <path
+            d={buildWavePath(topY + oceanH * 0.74, 8, 1.15, t * 0.88 + 2.6)}
+            fill={palette.foam}
+            opacity={0.52 * Math.max(0.3, palette.sunVisibility + 0.2)}
+          />
+          <path
+            d={buildWavePath(topY + oceanH * 0.765, 7, 1.15, t * 0.88 + 2.55)}
+            fill={palette.oceanNear}
+          />
+        </g>
       </svg>
     </AbsoluteFill>
   );

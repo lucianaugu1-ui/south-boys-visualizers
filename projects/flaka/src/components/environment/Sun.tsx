@@ -31,43 +31,32 @@ export const Sun: React.FC<SunProps> = ({layout, palette, dropProgress}) => {
             <rect x={0} y={0} width={width} height={horizonPx + 2} />
           </clipPath>
 
-          <radialGradient id="flaka-sun-halo" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stopColor={palette.sunCore} stopOpacity="0.62" />
-            <stop offset="32%" stopColor={palette.skyHorizon} stopOpacity="0.34" />
-            <stop offset="68%" stopColor={palette.sunOuter} stopOpacity="0.12" />
-            <stop offset="100%" stopColor={palette.sunOuter} stopOpacity="0" />
-          </radialGradient>
-
-          <linearGradient id="flaka-sun-disk" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor={palette.sunCore} />
-            <stop offset="56%" stopColor={palette.skyHorizon} />
-            <stop offset="100%" stopColor={palette.sunOuter} />
-          </linearGradient>
+          <filter id="flaka-sun-brush" x="-8%" y="-8%" width="116%" height="116%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.025 0.06" numOctaves="3" seed="9" result="noise" />
+            <feDisplacementMap in="SourceGraphic" in2="noise" scale="4.5" xChannelSelector="R" yChannelSelector="G" />
+          </filter>
         </defs>
 
         <g clipPath="url(#flaka-sun-horizon-clip)" opacity={Math.max(0.08, palette.sunVisibility)}>
-          {/* Halo atmosférico amplio */}
-          <circle cx={cx} cy={cy} r={radius * 2.55} fill="url(#flaka-sun-halo)" />
+          {/* Disco solar plano en color crema con borde de pincel, sin halos difusos */}
+          <g filter="url(#flaka-sun-brush)">
+            <circle cx={cx} cy={cy} r={radius} fill={palette.sunCore} />
 
-          {/* Disco solar nítido con estética de portada analógica */}
-          <circle cx={cx} cy={cy} r={radius} fill="url(#flaka-sun-disk)" />
-
-          {/* Sutiles bandas retro de neblina atmosférica cruzando la base del sol */}
-          <g opacity={0.16}>
+            {/* Pinceladas horizontales naranjas cruzando la base del sol */}
             <rect
-              x={cx - radius * 1.15}
-              y={cy + radius * 0.42}
-              width={radius * 2.3}
-              height={radius * 0.055}
-              rx={radius * 0.03}
-              fill={palette.skyMid}
+              x={cx - radius * 1.1}
+              y={cy + radius * 0.28}
+              width={radius * 1.45}
+              height={radius * 0.045}
+              rx={3}
+              fill={palette.skyHorizon}
             />
             <rect
-              x={cx - radius * 1.05}
-              y={cy + radius * 0.62}
-              width={radius * 2.1}
-              height={radius * 0.04}
-              rx={radius * 0.02}
+              x={cx - radius * 0.35}
+              y={cy + radius * 0.56}
+              width={radius * 1.5}
+              height={radius * 0.038}
+              rx={3}
               fill={palette.skyMid}
             />
           </g>

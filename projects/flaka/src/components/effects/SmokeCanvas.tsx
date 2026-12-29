@@ -35,19 +35,18 @@ export const SmokeCanvas: React.FC<SmokeCanvasProps> = ({
     const origin = getCigaretteTipCoords(layout);
     const t = ambientEnabled ? sec : 0;
 
-    // 3 cintas sutiles y vaporosas de humo con distinto grosor y deriva
+    // 3 cintas pintadas de humo sin desenfoque (animadas a 12 fps)
     const ribbons = [
-      {width: 1.6, alpha: 0.22, speed: 1.0, drift: 1.1, height: 225, seed: 1.1},
-      {width: 6.5, alpha: 0.11, speed: 0.78, drift: 1.35, height: 270, seed: 2.7},
-      {width: 14.0, alpha: 0.055, speed: 0.62, drift: 1.65, height: 310, seed: 4.3},
+      {width: 2.2, alpha: 0.45, speed: 1.0, drift: 1.1, height: 225, seed: 1.1},
+      {width: 5.5, alpha: 0.28, speed: 0.78, drift: 1.35, height: 270, seed: 2.7},
+      {width: 9.0, alpha: 0.16, speed: 0.62, drift: 1.65, height: 310, seed: 4.3},
     ];
 
     ribbons.forEach((r) => {
-      const steps = 42;
+      const steps = 36;
       ctx.save();
       ctx.lineCap = 'round';
       ctx.lineJoin = 'round';
-      ctx.filter = r.width > 3 ? 'blur(3.5px)' : 'blur(1px)';
 
       let prevX = origin.x;
       let prevY = origin.y;
@@ -62,9 +61,9 @@ export const SmokeCanvas: React.FC<SmokeCanvasProps> = ({
         const x = origin.x + wind + curl;
         const y = origin.y - u * r.height;
 
-        // Se ensancha y desvanece al subir
+        // Se ensancha y desvanece al subir sin blur
         const segAlpha = r.alpha * (1 - Math.pow(u, 1.25)) * Math.min(1, u * 5 + 0.25);
-        const segWidth = r.width * (0.65 + u * 2.8);
+        const segWidth = r.width * (0.65 + u * 2.1);
 
         ctx.beginPath();
         ctx.moveTo(prevX, prevY);
@@ -72,7 +71,7 @@ export const SmokeCanvas: React.FC<SmokeCanvasProps> = ({
         ctx.strokeStyle =
           palette.starsOpacity > 0.5
             ? `rgba(218, 206, 232, ${segAlpha.toFixed(3)})`
-            : `rgba(255, 236, 204, ${segAlpha.toFixed(3)})`;
+            : `rgba(255, 242, 186, ${segAlpha.toFixed(3)})`;
         ctx.lineWidth = segWidth;
         ctx.stroke();
 

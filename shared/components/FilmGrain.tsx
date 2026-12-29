@@ -50,11 +50,14 @@ export const FilmGrain: React.FC<FilmGrainProps> = ({
     const rand = mulberry32(grainSeed * 7919);
 
     for (let i = 0; i < data.length; i += 4) {
-      // Distribución suave cercana a gaussiana
-      const g = Math.floor(((rand() + rand()) * 0.5) * 255);
-      data[i] = Math.min(255, g + 6);
-      data[i + 1] = g;
-      data[i + 2] = Math.max(0, g - 5);
+      // Grano de papel cálido de póster impreso + fibras finas
+      const px = (i / 4) % tileSize;
+      const py = Math.floor((i / 4) / tileSize);
+      const fiber = ((px + py * 3) % 17 === 0 || (px * 2 - py) % 23 === 0) ? 14 : 0;
+      const g = Math.floor(((rand() + rand()) * 0.5) * 235) + fiber;
+      data[i] = Math.min(255, g + 14);
+      data[i + 1] = Math.min(255, g + 4);
+      data[i + 2] = Math.max(0, g - 12);
       data[i + 3] = 255;
     }
     tctx.putImageData(imageData, 0, 0);

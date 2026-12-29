@@ -28,59 +28,36 @@ export const Beach: React.FC<BeachProps> = ({
     <AbsoluteFill style={{pointerEvents: 'none'}}>
       <svg width={width} height={height} viewBox={`0 0 ${width} ${height}`}>
         <defs>
-          <linearGradient id="flaka-sand-grad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor={palette.sandLight} />
-            <stop offset="28%" stopColor={palette.sandMid} />
-            <stop offset="82%" stopColor={palette.sandShadow} />
-            <stop offset="100%" stopColor="#0C0A0E" />
-          </linearGradient>
-
-          <radialGradient
-            id="flaka-wet-reflection"
-            cx={`${sunCenter.x * 100}%`}
-            cy="12%"
-            r="52%"
-          >
-            <stop
-              offset="0%"
-              stopColor={palette.oceanHighlight}
-              stopOpacity={0.28 * Math.max(0.1, palette.sunVisibility)}
-            />
-            <stop offset="100%" stopColor={palette.sandMid} stopOpacity="0" />
-          </radialGradient>
+          <filter id="flaka-beach-brush" x="-5%" y="-5%" width="110%" height="110%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.025 0.08" numOctaves="3" seed="11" result="noise" />
+            <feDisplacementMap in="SourceGraphic" in2="noise" scale="4.5" xChannelSelector="R" yChannelSelector="G" />
+          </filter>
         </defs>
 
-        {/* Borde de espuma suave en la orilla */}
+        {/* Franja de espuma pintada en naranja/ladrillo */}
         <path
           d={`M 0 ${sY - 10 + tideOffset}
               C ${width * 0.28} ${sY - 26 + tideOffset},
                 ${width * 0.62} ${sY + 14 + tideOffset},
                 ${width} ${sY - 6 + tideOffset}
               L ${width} ${height} L 0 ${height} Z`}
-          fill={hexWithAlpha(palette.foam, 0.36 * Math.max(0.25, palette.sunVisibility + 0.15))}
+          fill={palette.foam}
+          opacity={0.72 * Math.max(0.25, palette.sunVisibility + 0.15)}
+          filter="url(#flaka-beach-brush)"
         />
 
-        {/* Duna principal de arena con caída orgánica hacia la derecha */}
+        {/* Franja superior de orilla (rojo ladrillo plano) */}
         <path
           d={`M 0 ${sY + 2 + tideOffset * 0.4}
               C ${width * 0.26} ${sY - 16 + tideOffset * 0.4},
                 ${width * 0.58} ${sY + 24},
                 ${width} ${sY + 10}
               L ${width} ${height} L 0 ${height} Z`}
-          fill="url(#flaka-sand-grad)"
+          fill={palette.sandLight}
+          filter="url(#flaka-beach-brush)"
         />
 
-        {/* Reflejo cálido sutil sobre la franja de arena húmeda */}
-        <path
-          d={`M 0 ${sY + 2}
-              C ${width * 0.26} ${sY - 16},
-                ${width * 0.58} ${sY + 24},
-                ${width} ${sY + 10}
-              L ${width} ${sY + 115} L 0 ${sY + 115} Z`}
-          fill="url(#flaka-wet-reflection)"
-        />
-
-        {/* Elevación suave en primer plano izquierdo (base de la palmera y asiento) */}
+        {/* Franja media de arena en marrón oscuro */}
         <path
           d={`M 0 ${sY + height * 0.032}
               Q ${width * 0.28} ${sY + height * 0.015},
@@ -89,37 +66,40 @@ export const Beach: React.FC<BeachProps> = ({
                 ${width} ${sY + height * 0.088}
               L ${width} ${height} L 0 ${height} Z`}
           fill={palette.sandMid}
-          opacity={0.62}
+          filter="url(#flaka-beach-brush)"
         />
 
-        {/* Sombra alargada proyectada por el protagonista sobre la arena */}
-        <ellipse
-          cx={protagonistBase.x * width - 58}
-          cy={protagonistBase.y * height + 16}
-          rx={165 * protagonistBase.scale}
-          ry={24 * protagonistBase.scale}
-          fill="#09070B"
-          opacity={0.55}
+        {/* Primer plano inferior en marrón oscuro profundo */}
+        <path
+          d={`M 0 ${sY + height * 0.09}
+              Q ${width * 0.35} ${sY + height * 0.075},
+                ${width * 0.72} ${sY + height * 0.125}
+              L ${width} ${sY + height * 0.11}
+              L ${width} ${height} L 0 ${height} Z`}
+          fill={palette.sandShadow}
+          filter="url(#flaka-beach-brush)"
         />
 
-        {/* Sombra base del tronco */}
-        <ellipse
-          cx={palmBase.x * width - 10}
-          cy={height * 0.96}
-          rx={180}
-          ry={34}
-          fill="#09070B"
-          opacity={0.62}
-        />
+        {/* Trazos de hierba/pasto costero pintados en el primer plano derecho */}
+        <g stroke={palette.silhouette} strokeWidth={3.2} strokeLinecap="round" fill="none" filter="url(#flaka-beach-brush)">
+          {Array.from({length: 22}).map((_, idx) => {
+            const gx = width * (0.58 + idx * 0.019);
+            const gy = sY + height * (0.09 + (idx % 3) * 0.008);
+            const h = 24 + (idx % 4) * 14;
+            const lean = 8 + (idx % 5) * 4;
+            return (
+              <path
+                key={idx}
+                d={`M ${gx.toFixed(1)} ${gy.toFixed(1)} Q ${(gx + lean * 0.4).toFixed(1)} ${(gy - h * 0.55).toFixed(1)} ${(gx + lean).toFixed(1)} ${(gy - h).toFixed(1)}`}
+              />
+            );
+          })}
+        </g>
 
-        {/* Sutiles ondas de arena en contraluz */}
-        <g stroke={hexWithAlpha(palette.rimLight, 0.16 * palette.rimOpacity)} fill="none" strokeWidth={2}>
-          <path
-            d={`M ${width * 0.42} ${sY + height * 0.08} Q ${width * 0.65} ${sY + height * 0.068} ${width * 0.92} ${sY + height * 0.09}`}
-          />
-          <path
-            d={`M ${width * 0.06} ${sY + height * 0.14} Q ${width * 0.28} ${sY + height * 0.125} ${width * 0.52} ${sY + height * 0.15}`}
-          />
+        {/* Pinceladas planas de reflejo en la arena sin gradientes */}
+        <g fill={palette.rimLight} opacity={0.28}>
+          <rect x={width * 0.42} y={sY + height * 0.068} width={width * 0.24} height={4} rx={2} />
+          <rect x={width * 0.14} y={sY + height * 0.125} width={width * 0.20} height={3.5} rx={2} />
         </g>
       </svg>
     </AbsoluteFill>

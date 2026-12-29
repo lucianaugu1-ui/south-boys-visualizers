@@ -74,46 +74,34 @@ export const Mountains: React.FC<MountainsProps> = ({layout, palette}) => {
         style={{position: 'absolute', inset: 0}}
       >
         <defs>
-          <filter id="flaka-mountain-blur-far" x="-20%" y="-20%" width="140%" height="140%">
-            <feGaussianBlur stdDeviation="8" />
-          </filter>
-          <filter id="flaka-mountain-blur-mid" x="-15%" y="-15%" width="130%" height="130%">
-            <feGaussianBlur stdDeviation="4" />
-          </filter>
-          <filter id="flaka-mountain-blur-near" x="-10%" y="-10%" width="120%" height="120%">
-            <feGaussianBlur stdDeviation="2" />
+          <filter id="flaka-mountain-brush" x="-5%" y="-5%" width="110%" height="110%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.02 0.05" numOctaves="3" seed="23" result="noise" />
+            <feDisplacementMap in="SourceGraphic" in2="noise" scale="4" xChannelSelector="R" yChannelSelector="G" />
           </filter>
         </defs>
 
-        {/* Capa lejana — muy difusa, casi se funde con el cielo */}
+        {/* Capa lejana — franja plana naranja-ladrillo con borde de pincel */}
         <path
           d={buildMountainPath(farPeaks, horizonPx + 2)}
-          fill={hexWithAlpha(palette.skyHorizon, 0.28)}
-          filter="url(#flaka-mountain-blur-far)"
+          fill={palette.cloudShadow}
+          opacity={0.42}
+          filter="url(#flaka-mountain-brush)"
         />
 
-        {/* Capa intermedia */}
+        {/* Capa intermedia — franja plana rojo ladrillo */}
         <path
           d={buildMountainPath(midPeaks, horizonPx + 2)}
-          fill={hexWithAlpha(palette.cloudShadow, 0.45)}
-          filter="url(#flaka-mountain-blur-mid)"
+          fill={palette.oceanFar}
+          opacity={0.62}
+          filter="url(#flaka-mountain-brush)"
         />
 
-        {/* Capa frontal — más definida */}
+        {/* Capa frontal — silueta marrón oscuro con borde de pincel */}
         <path
           d={buildMountainPath(nearPeaks, horizonPx + 2)}
-          fill={hexWithAlpha(palette.silhouette, 0.62)}
-          filter="url(#flaka-mountain-blur-near)"
-        />
-
-        {/* Borde superior de las montañas con luz de contorno muy sutil */}
-        <path
-          d={buildMountainPath(nearPeaks, horizonPx + 2).split('Z')[0]}
-          fill="none"
-          stroke={hexWithAlpha(palette.rimLight, palette.rimOpacity * 0.18)}
-          strokeWidth={1.2}
-          strokeLinecap="round"
-          strokeLinejoin="round"
+          fill={palette.silhouette}
+          opacity={0.78}
+          filter="url(#flaka-mountain-brush)"
         />
       </svg>
     </AbsoluteFill>
