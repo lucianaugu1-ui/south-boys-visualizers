@@ -54,7 +54,7 @@ export const BrandOutro: React.FC<BrandOutroProps> = ({
           <span
             style={{
               fontFamily: FONT_FAMILIES.anton,
-              fontSize: isHorizontal ? 168 : 175,
+              fontSize: isHorizontal ? 168 : 300,
               fontWeight: 400,
               letterSpacing: '0.02em',
               lineHeight: 0.95,
@@ -81,7 +81,7 @@ export const BrandOutro: React.FC<BrandOutroProps> = ({
             <span
               style={{
                 fontFamily: FONT_FAMILIES.sans,
-                fontSize: isHorizontal ? 18 : 22,
+                fontSize: isHorizontal ? 18 : 34,
                 fontWeight: 800,
                 letterSpacing: '0.46em',
                 color: palette.textAccent,
@@ -115,7 +115,7 @@ export const BrandOutro: React.FC<BrandOutroProps> = ({
         <span
           style={{
             fontFamily: FONT_FAMILIES.anton,
-            fontSize: isHorizontal ? 168 : 175,
+            fontSize: isHorizontal ? 168 : 300,
             fontWeight: 400,
             letterSpacing: '0.02em',
             lineHeight: 0.95,
@@ -142,7 +142,7 @@ export const BrandOutro: React.FC<BrandOutroProps> = ({
           <span
             style={{
               fontFamily: FONT_FAMILIES.sans,
-              fontSize: isHorizontal ? 18 : 22,
+              fontSize: isHorizontal ? 18 : 34,
               fontWeight: 800,
               letterSpacing: '0.46em',
               color: palette.textAccent,

@@ -60,8 +60,14 @@ export const KineticWord: React.FC<KineticWordProps> = ({
     charCount <= 6  ? 230 * 1.3 :
     charCount <= 8  ? 175 * 1.3 :
     charCount <= 9  ? 155 * 1.3 : 142 * 1.3;
+
+  // Cap en 85 % del ancho del layout: ninguna palabra hero desborda los márgenes.
+  // Factor empírico Anton con letterSpacing 0.02em: ~0.60 px de avance por px de fontSize por carácter.
+  const maxHeroPx = (layout.width * 0.85) / (charCount * 0.60);
+  const cappedHeroPx = Math.min(autoHeroPx, maxHeroPx);
+
   const basePx = cue.emphasis
-    ? (isHorizontal ? autoHeroPx * 0.92 : autoHeroPx)
+    ? (isHorizontal ? cappedHeroPx * 0.92 : cappedHeroPx)
     : (isHorizontal ? 38 : 42);
   const fontSize = basePx * scaleMod * layout.typographyScale;
 
