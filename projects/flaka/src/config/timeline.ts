@@ -39,9 +39,9 @@ export const FLAKA_TIMELINE: TimelineConfig = {
     caderasWave:   {startSec: 15.0, endSec: 18.0, amplitudePx: 14},
     sunsetDrop:    {startSec: 18.0, endSec: 20.5},
     starsFadeIn:   {startSec: 18.5, endSec: 21.5},
-    phoneCall:     {startSec: 20.5, endSec: 23.0},
-    headTurn:      {startSec: 20.5, endSec: 23.0, angleDeg: 11},
-    outroReveal:   {startSec: 21.5, endSec: 23.0},
+    phoneCall:     {startSec: 20.5, endSec: 22.2},
+    headTurn:      {startSec: 20.5, endSec: 22.2, angleDeg: 11},
+    outroReveal:   {startSec: 21.0, endSec: 23.0},  // Empieza más temprano y dura más
   },
   scenes: [
     {
@@ -311,6 +311,7 @@ export const FLAKA_TIMELINE: TimelineConfig = {
           layer: 'foreground',
           effect: 'fadeDrift',
           position: {x: 0.52, y: 0.215},
+          letterSpacing: '0em',  // Más legible
         },
         {
           text: 'NOCHE',
@@ -352,7 +353,7 @@ export const FLAKA_TIMELINE: TimelineConfig = {
         {
           text: 'y yo te busco donde sea',
           startSec: 21.6,
-          endSec: 23.0,
+          endSec: 22.2,  // Termina antes para dejar solo FLAKA + SOUTH BOYS
           layer: 'foreground',
           effect: 'fadeDrift',
           position: {x: 0.54, y: 0.42},

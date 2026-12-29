@@ -122,29 +122,29 @@ export const PALETTE_PHASES: Record<ColorPhaseId, PalettePhase> = {
     textAccent: '#F28824',
   },
   night: {
-    skyTop: '#200E0B',
-    skyMid: '#2C140F',
-    skyHorizon: '#4D1C14',
-    skyGlow: '#6E251A',
-    cloudLight: '#4D1C14',
-    cloudShadow: '#200E0B',
-    sunCore: '#6E251A',
-    sunOuter: '#2C140F',
-    oceanFar: '#2C140F',
-    oceanMid: '#24100C',
-    oceanNear: '#1A0B08',
-    oceanHighlight: '#8C2F1C',
-    foam: '#6E251A',
-    sandLight: '#2C140F',
-    sandMid: '#200E0B',
-    sandShadow: '#1A0B08',
-    silhouette: '#1A0B08',
-    rimLight: '#8C2F1C',
-    rimOpacity: 0.15,
+    skyTop: '#1E1024',
+    skyMid: '#2A1841',
+    skyHorizon: '#59304F',
+    skyGlow: '#FFC857',
+    cloudLight: '#4A2546',
+    cloudShadow: '#1E1024',
+    sunCore: '#59304F',
+    sunOuter: '#2A1841',
+    oceanFar: '#2A1841',
+    oceanMid: '#1E1024',
+    oceanNear: '#140B18',
+    oceanHighlight: '#59304F',
+    foam: '#4A2546',
+    sandLight: '#2A1841',
+    sandMid: '#1E1024',
+    sandShadow: '#140B18',
+    silhouette: '#140B18',
+    rimLight: '#59304F',
+    rimOpacity: 0.2,
     starsOpacity: 1,
     sunVisibility: 0,
     textPrimary: '#FFF2BA',
-    textAccent: '#F28824',
+    textAccent: '#FFC857',
   },
 };
 
@@ -165,7 +165,7 @@ export const LAYOUT_VERTICAL: LayoutPreset = {
   protagonistBase: {x: 0.42, y: 0.855, scale: 1.5},
   bottleAnchor: {x: 0.78, y: 0.885, scale: 1.0},
   phoneAnchor: {x: 0.64, y: 0.905, scale: 1.0},
-  typographyScale: 1.0,
+  typographyScale: 1.15,  // +15% para dar más margen con las palabras más grandes
 };
 
 export const LAYOUT_HORIZONTAL: LayoutPreset = {
@@ -185,7 +185,7 @@ export const LAYOUT_HORIZONTAL: LayoutPreset = {
   protagonistBase: {x: 0.38, y: 0.895, scale: 1.38},
   bottleAnchor: {x: 0.68, y: 0.90, scale: 0.95},
   phoneAnchor: {x: 0.52, y: 0.925, scale: 0.95},
-  typographyScale: 0.88,
+  typographyScale: 1.03,  // Ajustado para balancear con el aumento del 30%
 };
 
 export const FONT_FAMILIES = {

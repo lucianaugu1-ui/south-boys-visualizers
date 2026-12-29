@@ -56,10 +56,10 @@ export const KineticWord: React.FC<KineticWordProps> = ({
   // ── Tamaño de fuente (Anton grande en principales, DeLatto en pequeñas) ──
   const charCount = cue.text.length;
   const autoHeroPx =
-    charCount <= 4  ? 260 :
-    charCount <= 6  ? 230 :
-    charCount <= 8  ? 175 :
-    charCount <= 9  ? 155 : 142;
+    charCount <= 4  ? 260 * 1.3 :  // +30% para palabras principales
+    charCount <= 6  ? 230 * 1.3 :
+    charCount <= 8  ? 175 * 1.3 :
+    charCount <= 9  ? 155 * 1.3 : 142 * 1.3;
   const basePx = cue.emphasis
     ? (isHorizontal ? autoHeroPx * 0.92 : autoHeroPx)
     : (isHorizontal ? 38 : 42);
@@ -227,7 +227,7 @@ export const KineticWord: React.FC<KineticWordProps> = ({
       const line1 = words.slice(0, mid).join(' ');
       const line2 = words.slice(mid).join(' ');
       return (
-        <span style={{display: 'inline-flex', flexDirection: 'column', alignItems: 'center'}}>
+        <span style={{display: 'inline-flex', flexDirection: 'column', alignItems: 'center', lineHeight: 1.1, letterSpacing: '0em'}}>
           <span>{line1}</span>
           <span>{line2}</span>
         </span>
