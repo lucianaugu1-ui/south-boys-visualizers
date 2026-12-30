@@ -91,13 +91,7 @@ export const Protagonist: React.FC<ProtagonistProps> = ({
   const emberBase  = ambientEnabled ? 0.65 + 0.35 * Math.pow(0.5 + 0.5 * Math.sin(sec * 0.9), 4) : 0.9;
   const emberPulse = isSmoking ? Math.min(1, emberBase * 1.55) : emberBase; // más brillante al fumar
 
-  // ── Bocanada de humo desde la boca ────────────────────────────────────────
-  // 3 partículas: salen derecha-arriba desde los labios, más visibles
-  const puffParticles = [
-    {dx:  1.0, dy: -1.0, size: 1.0, delay: 0.0},
-    {dx:  1.4, dy: -0.7, size: 0.9, delay: 0.12},
-    {dx:  0.7, dy: -1.2, size: 0.8, delay: 0.22},
-  ];
+  // ── Bocanada: gestionada por SmokeCanvas ─────────────────────────────────
 
   const rimC  = '#FFB35C';
   const rimC2 = '#FFB35C';
@@ -296,26 +290,7 @@ export const Protagonist: React.FC<ProtagonistProps> = ({
           </g>
         )}
 
-        {/* ── BOCANADA desde la boca al volver a descansar ── */}
-        {isPuffing && puffT < 0.95 && puffParticles.map((p, i) => {
-          const t = Math.max(0, Math.min(1, (puffT - p.delay) / 0.85));
-          if (t <= 0) return null;
-          const rise   = t * 90 * p.dy;
-          const spread = t * 60 * p.dx;
-          const radius = (10 + t * 36) * p.size * chairScale;
-          const alpha  = (1 - t) * 0.62;
-          return (
-            <ellipse
-              key={i}
-              cx={(mouthX + spread).toFixed(1)}
-              cy={(mouthY + rise).toFixed(1)}
-              rx={(radius * 1.3).toFixed(1)}
-              ry={radius.toFixed(1)}
-              fill="#C8B89A"
-              opacity={alpha}
-            />
-          );
-        })}
+        {/* ── BOCANADA: gestionada por SmokeCanvas.tsx ── */}
       </svg>
     </AbsoluteFill>
   );
@@ -341,5 +316,39 @@ export function getCigaretteTipCoords(layout: LayoutPreset): {x: number; y: numb
   return {
     x: base.x + Math.cos(cigRad) * cigLen,
     y: base.y + Math.sin(cigRad) * cigLen,
+  };
+}
+
+/**
+ * Coordenadas de la punta del cigarro en la boca (pose fumando).
+ * Usa los mismos parámetros de layout que el componente Protagonist.
+ */
+export function getMouthCigTipCoords(layout: LayoutPreset): {x: number; y: number} {
+  const isVertical   = layout.format === 'vertical';
+  const chairScale   = layout.protagonistBase.scale * (isVertical ? 1.18 : 1.02);
+  const imgSize      = 480 * chairScale;
+  const SMOKE_SCALE  = 0.753;
+  const SMOKE_TX     = 25.7;
+  const SMOKE_TY     = -3.1;
+  const px           = layout.protagonistBase.x * layout.width;
+  const py           = layout.protagonistBase.y * layout.height;
+
+  // Mismo cálculo que mouthX/Y en el componente
+  const renderedPngSize = imgSize * SMOKE_SCALE;
+  const pngOffsetX      = imgSize * (1 - SMOKE_SCALE) / 2 + SMOKE_TX;
+  const pngOffsetY      = imgSize * (1 - SMOKE_SCALE) / 2 + SMOKE_TY;
+  const imgLeft         = px - imgSize * 0.46;
+  const imgTop          = py - imgSize * 0.67;
+
+  const mouthX = imgLeft + pngOffsetX + 0.38 * renderedPngSize;
+  const mouthY = imgTop  + pngOffsetY + 0.27 * renderedPngSize;
+
+  // Punta del cigarro en boca: +30px a -10°
+  const mCigLen   = 30 * chairScale;
+  const mCigAngle = -10;
+  const mCigRad   = (mCigAngle * Math.PI) / 180;
+  return {
+    x: mouthX + Math.cos(mCigRad) * mCigLen,
+    y: mouthY + Math.sin(mCigRad) * mCigLen,
   };
 }
