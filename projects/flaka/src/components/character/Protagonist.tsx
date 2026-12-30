@@ -17,12 +17,9 @@ const PHASE_REST_END   = 2.2; // 0 → 2.2 s : descansa
 const PHASE_SMOKE_END  = 3.4; // 2.2 → 3.4 s : fuma
 // 3.4 → 5.1 s : vuelve a descansar + bocanada
 
-// ─── Ajuste de alineación entre ambas imágenes ───────────────────────────────
-// protagonist.png      : 1024×1024 renderizado con translate(25.7px -3.1px) scale(0.753)
-// protagonist-fumando  : 1254×1254 — ratio 1254/1024 = 1.2246
-// Para que ocupen el mismo espacio visible ajustamos scale a 0.753/1.2246 ≈ 0.615
-// y mantenemos el mismo translate visual.
-const SMOKE_SCALE  = 0.615;
+// ─── Alineación entre ambas imágenes ─────────────────────────────────────────
+// Ambas son 1024×1024, misma escala y translate.
+const SMOKE_SCALE  = 0.753;
 const SMOKE_TX     = 25.7;
 const SMOKE_TY     = -3.1;
 
@@ -62,23 +59,28 @@ export const Protagonist: React.FC<ProtagonistProps> = ({
   const cigMidX  = handX + Math.cos(cigRad) * cigLen * 0.3;
   const cigMidY  = handY + Math.sin(cigRad) * cigLen * 0.3;
 
-  // ── Cigarro en boca (pose fumando): junto a la boca en la imagen ──────────
-  // La boca en protagonist-fumando está aprox en 42% X, 22% Y del canvas 1254px
-  // Mapeamos eso al espacio de pantalla usando los mismos parámetros del Img
-  const mouthImgX = 0.42;  // fracción dentro del PNG 1254px
-  const mouthImgY = 0.22;
-  // imgSize corresponde a 1024px (referencia), la imagen fumando es 1254px pero
-  // se escala con SMOKE_SCALE para que quede igual de grande → tamaño efectivo
-  const smokingImgRendered = imgSize * (SMOKE_SCALE / 0.753); // ≈ imgSize * 0.817
-  const imgLeft = px - imgSize * 0.46;
-  const imgTop  = py - imgSize * 0.67 + breathY;
-  // Posición de la boca en pantalla
-  const mouthX  = imgLeft + SMOKE_TX + mouthImgX * smokingImgRendered;
-  const mouthY  = imgTop  + SMOKE_TY + mouthImgY * smokingImgRendered;
+  // ── Cigarro en boca (pose fumando) ───────────────────────────────────────
+  // Ambas imágenes son 1024×1024 con scale=0.753 y translate(25.7, -3.1).
+  // El PNG renderizado mide imgSize*0.753 px dentro del div.
+  // La esquina superior izquierda del PNG dentro del div:
+  //   offsetX = imgSize*(1-0.753)/2 + SMOKE_TX
+  //   offsetY = imgSize*(1-0.753)/2 + SMOKE_TY
+  // Coordenadas absolutas del div: left = px - imgSize*0.46, top = py - imgSize*0.67
+  // La boca en protagonist-fumando.png está en ~38% X, ~27% Y del PNG.
+  const renderedPngSize = imgSize * SMOKE_SCALE;           // tamaño del PNG en pantalla
+  const pngOffsetX = imgSize * (1 - SMOKE_SCALE) / 2 + SMOKE_TX;
+  const pngOffsetY = imgSize * (1 - SMOKE_SCALE) / 2 + SMOKE_TY;
+  const imgLeft    = px - imgSize * 0.46;
+  const imgTop     = py - imgSize * 0.67 + breathY;
+  // Fracción dentro del PNG donde están los dedos/boca (calibrado visualmente)
+  const mouthFracX = 0.38;
+  const mouthFracY = 0.27;
+  const mouthX = imgLeft + pngOffsetX + mouthFracX * renderedPngSize;
+  const mouthY = imgTop  + pngOffsetY + mouthFracY * renderedPngSize;
 
-  // Cigarro en boca: sale hacia la derecha-arriba desde la boca
-  const mCigLen   = 28 * chairScale;
-  const mCigAngle = -15;
+  // Cigarro sale desde la boca hacia la derecha, levemente hacia arriba (-10°)
+  const mCigLen   = 30 * chairScale;
+  const mCigAngle = -10;
   const mCigRad   = (mCigAngle * Math.PI) / 180;
   const mCigTipX  = mouthX + Math.cos(mCigRad) * mCigLen;
   const mCigTipY  = mouthY + Math.sin(mCigRad) * mCigLen;
@@ -90,11 +92,11 @@ export const Protagonist: React.FC<ProtagonistProps> = ({
   const emberPulse = isSmoking ? Math.min(1, emberBase * 1.55) : emberBase; // más brillante al fumar
 
   // ── Bocanada de humo desde la boca ────────────────────────────────────────
-  // 3 partículas deterministas que suben y se expanden
+  // 3 partículas: salen derecha-arriba desde los labios, más visibles
   const puffParticles = [
-    {dx: 0,    dy: -1.0, size: 1.0, delay: 0.0},
-    {dx: 0.4,  dy: -0.8, size: 0.8, delay: 0.15},
-    {dx: -0.3, dy: -1.1, size: 0.9, delay: 0.08},
+    {dx:  1.0, dy: -1.0, size: 1.0, delay: 0.0},
+    {dx:  1.4, dy: -0.7, size: 0.9, delay: 0.12},
+    {dx:  0.7, dy: -1.2, size: 0.8, delay: 0.22},
   ];
 
   const rimC  = '#FFB35C';
@@ -298,16 +300,16 @@ export const Protagonist: React.FC<ProtagonistProps> = ({
         {isPuffing && puffT < 0.95 && puffParticles.map((p, i) => {
           const t = Math.max(0, Math.min(1, (puffT - p.delay) / 0.85));
           if (t <= 0) return null;
-          const rise   = t * 80 * p.dy;
-          const spread = t * 30 * p.dx;
-          const radius = (8 + t * 28) * p.size * chairScale;
-          const alpha  = (1 - t) * 0.38;
+          const rise   = t * 90 * p.dy;
+          const spread = t * 60 * p.dx;
+          const radius = (10 + t * 36) * p.size * chairScale;
+          const alpha  = (1 - t) * 0.62;
           return (
             <ellipse
               key={i}
               cx={(mouthX + spread).toFixed(1)}
-              cy={(mouthY + rise + breathY).toFixed(1)}
-              rx={(radius * 1.2).toFixed(1)}
+              cy={(mouthY + rise).toFixed(1)}
+              rx={(radius * 1.3).toFixed(1)}
               ry={radius.toFixed(1)}
               fill="#C8B89A"
               opacity={alpha}
